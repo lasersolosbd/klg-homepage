@@ -70,7 +70,7 @@ export default function AboutPage() {
               More of every donor dollar should reach the mission. That&rsquo;s the whole company.
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-slate sm:text-xl sm:leading-9">
-              {BRAND_NAME} is a consulting firm that helps {AUDIENCE} use AI in ways they can explain
+              {BRAND_NAME} builds donor tools for {AUDIENCE} and helps them use AI in ways they can explain
               to a board, defend to a funder, and run without us. We are based in {HOME_CITY},{" "}
               {HOME_STATE}. We work with nonprofits along {SERVICE_AREA} in person and across the
               United States remotely.
@@ -106,15 +106,16 @@ export default function AboutPage() {
             <Reveal delay={120} className="lg:col-span-7 lg:col-start-6">
               <div className="space-y-6 text-[17px] leading-8 text-ink">
                 <p>
-                  Mark Solomon, the founder, spent twenty-two years in the Navy. Most of what
-                  transfers from that to nonprofit work is not dramatic. Checklists beat heroics.
+                  Mark Solomon, the founder, has served more than twenty years in the Navy and is
+                  still on active duty. Most of what transfers from that to nonprofit work is not
+                  dramatic. Checklists beat heroics.
                   Instructions only count if the newest person can follow them without you in the
                   room. And the plan on paper matters much less than whether anyone is actually
                   running it.
                 </p>
                 <p>
-                  After the Navy he co-founded Veterans Community Project, a nonprofit serving
-                  veterans that has grown to roughly seventy people across six locations in five
+                  He also co-founded Veterans Community Project, a nonprofit serving veterans
+                  that started in Kansas City in 2016 and now works in seven cities across six
                   states. That is where the donor-dollar rule became personal. Overhead in a
                   nonprofit is never abstract. Every dollar that goes to a process that could have
                   been simpler is a dollar that did not reach the person the organization exists
@@ -129,9 +130,9 @@ export default function AboutPage() {
               {/* Three measurements in a row, annotated, not boxed. */}
               <ul className="mt-10 grid grid-cols-3 gap-4 border-t border-navy/25 pt-6 sm:gap-8">
                 {[
-                  [STATS.adoptionVsGovernance.figure, "of nonprofits already use AI"],
-                  [STATS.shadowAi.figure, "of staff use tools nobody approved"],
-                  ["22%", "have a formal plan for the risk"],
+                  [STATS.aiUse.figure, "of nonprofit staff and executives surveyed use AI"],
+                  [STATS.shadowAi.figure, "use it outside their organization's guidance"],
+                  [STATS.riskPlan.figure, "of executives have a plan for the risk"],
                 ].map(([n, l]) => (
                   <li key={l}>
                     <p className="font-display text-[40px] font-semibold leading-none text-navy sm:text-[52px]">{n}</p>
@@ -139,7 +140,8 @@ export default function AboutPage() {
                   </li>
                 ))}
               </ul>
-              <Cite source={STATS.adoptionVsGovernance.source} url={STATS.adoptionVsGovernance.url} />
+              <Cite source={STATS.aiUse.source} url={STATS.aiUse.url} />
+              <Cite source={STATS.riskPlan.source} url={STATS.riskPlan.url} />
               <p className="mt-6 text-[17px] leading-8 text-ink">
                 We would like to close that gap one organization at a time, in plain English.
               </p>
@@ -236,12 +238,12 @@ export default function AboutPage() {
           <Reveal>
             <h2 className="max-w-[16ch] text-[36px] font-semibold leading-[1.05] sm:text-[48px]">Want to see your own list?</h2>
             <p className="mt-5 max-w-xl text-lg leading-8 text-slate">
-              The free report runs these same checks on your site, plus what the AI tools actually
-              say about you.
+              The AI visibility check runs these same checks on your site, plus what the AI tools
+              actually say about you. It&rsquo;s no obligation.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href={FREE_REPORT_URL} size="lg">
-                See your AI visibility score
+                Check your AI visibility
               </ButtonLink>
               <ButtonLink href={BOOKING_URL} variant="secondary" size="lg">
                 Book a 30-minute call

@@ -4,7 +4,7 @@ import { ButtonLink } from "@/components/Buttons";
 import { ContactForm } from "@/components/ContactForm";
 import { CountUp } from "@/components/CountUp";
 import { ArcSweep, CornerMarks, Crosshair, Dimension, Pivot, SheetLabel, TickRule } from "@/components/Drafting";
-import { EngineDial } from "@/components/EngineDial";
+import { SampleProfile } from "@/components/SampleProfile";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { Cite, Container, SectionHeading } from "@/components/Section";
@@ -26,47 +26,47 @@ export const metadata: Metadata = {
 const ladder = [
   {
     step: "01",
-    name: "AI visibility",
-    kicker: "Start here",
-    price: `${AEO_PRICE_PER_MONTH}/month for your first location, flat. ${AEO_EXTRA_LOCATION_PRICE_PER_MONTH}/month per additional location.`,
-    body: `Every month we ask ${AI_ENGINES.length} AI tools the questions your donors and clients ask, in your city, about your cause. You get a plain-English report of what they said, who they named instead of you, and the short list of fixes that would change that. Then we help you make the fixes.`,
-    cta: { label: "See your score, free", href: FREE_REPORT_URL },
+    name: "RapportRadar",
+    kicker: "Piloting now",
+    price: "In pilot. Pricing is set with each organization during the pilot.",
+    body: "Start with the supporters you already have. RapportRadar shows your development team how each one likes to be contacted, then hands you ready-to-send texts, emails and a call script for every name. It starts with lapsed donors, because they already said yes once.",
+    cta: { label: "Ask about the pilot", href: BOOKING_URL },
     tone: "gold",
   },
   {
     step: "02",
-    name: "AI policy, guided",
-    kicker: "Governance, not a gadget",
-    price: "Priced per organization",
-    body: "A structured course that walks your executive team and board through writing your own AI use policy: what data can go where, who approves which tools, what gets disclosed to donors, and how to say yes safely. You leave with a policy the board voted on, not a template you downloaded.",
-    cta: { label: "Ask about the course", href: "/contact" },
+    name: "AskReady",
+    kicker: "Coming soon",
+    price: "Not for sale yet. Opens after the RapportRadar pilot.",
+    body: "Your next 25 donors, ready to ask. Each month, each location gets a ranked list of new people who fit your mission, with the first message already written. AskReady does the research so your team can spend the month asking.",
+    cta: { label: "Get on the early list", href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("AskReady early list")}` },
     tone: "teal",
   },
   {
     step: "03",
-    name: "AI consulting",
-    kicker: "Do you even need this?",
-    price: "Scoped after a short audit",
-    body: "Before you buy anything, you should know what AI could actually do for your organization, and what it can't. We audit your operations — donor communications, program delivery, the admin nobody has time for — and hand you a plain-English map of where AI genuinely helps and where it's not worth the risk.",
-    cta: { label: "Ask for an audit", href: "/contact" },
-    tone: "coral",
-  },
-  {
-    step: "04",
-    name: "Keep the visibility going",
-    kicker: "The monthly habit",
-    price: `Included in the ${AEO_PRICE_PER_MONTH}/month (${AEO_EXTRA_LOCATION_PRICE_PER_MONTH}/month per additional location)`,
-    body: "AI answers change every week. Something you fixed in March can quietly slide by August because a competitor published a better page. The visibility service is not a one-time audit. It is the monthly check that catches the slide, with a to-do list short enough to actually get done.",
-    cta: { label: "How the monthly report works", href: "/services#visibility" },
+    name: "AI visibility",
+    kicker: "Add-on",
+    price: `${AEO_PRICE_PER_MONTH}/month for your first location, flat. ${AEO_EXTRA_LOCATION_PRICE_PER_MONTH}/month per additional location.`,
+    body: `Every month we ask ${AI_ENGINES.length} AI tools the questions your donors and clients ask, in your city, about your cause. You get a plain-English report of what they said, who they named instead of you, and a short list of fixes. AI answers shift from month to month, so the report keeps checking.`,
+    cta: { label: "Check your score", href: FREE_REPORT_URL },
     tone: "navy",
   },
   {
+    step: "04",
+    name: "AI policy, guided",
+    kicker: "Add-on",
+    price: "Priced per organization",
+    body: "A structured course that walks your executive team and board through writing your own AI use policy: what data can go where, who approves which tools, what gets disclosed to donors, and how to say yes safely. You leave with a policy the board voted on, not a template you downloaded.",
+    cta: { label: "Ask about the course", href: "/contact" },
+    tone: "coral",
+  },
+  {
     step: "05",
-    name: "AI assistants for staff",
-    kicker: "Coming soon",
-    price: "On the roadmap",
-    body: "Assistants that draft the acknowledgment letters, answer the after-hours phone, and prep the board packet, so the people you already pay can spend their hours on the work only people can do. The most efficient use of a donor dollar is the one that never becomes overhead.",
-    cta: { label: "Get on the early list", href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("AI assistants early list")}` },
+    name: "AI consulting",
+    kicker: "Do you even need this?",
+    price: "Scoped after a short audit",
+    body: "Before you buy anything, you should know what AI could actually do for your organization, and what it can't. We audit your operations, from donor communications to the admin nobody has time for, and hand you a plain-English map of where AI genuinely helps and where it's not worth the risk.",
+    cta: { label: "Ask for an audit", href: "/contact" },
     tone: "muted",
   },
 ] as const;
@@ -77,11 +77,11 @@ const indent = ["lg:pl-0", "lg:pl-12", "lg:pl-24", "lg:pl-36", "lg:pl-48"] as co
 const friction = [
   {
     title: "Your development director has three jobs.",
-    body: "Grants, events, the database, and somehow also the website. Nobody on staff has a spare afternoon to learn what an \"AI Overview\" is, let alone fix one.",
+    body: "Grants, events, the database, and somehow also donor research. The hours spent looking people up are hours not spent asking them.",
   },
   {
-    title: "Half your staff already use AI. Officially, you have no rules.",
-    body: `${STATS.shadowAi.figure} of nonprofit staff use AI tools their organization hasn't approved. That means donor lists and case notes are probably going into public chat tools today, and nobody decided that.`,
+    title: "Half your people already use AI outside the rules.",
+    body: `${STATS.shadowAi.figure} of nonprofit staff and executives surveyed said they use AI informally, outside their organization's guidance. Donor lists and case notes may be going into public chat tools today, and nobody decided that.`,
     cite: STATS.shadowAi,
   },
   {
@@ -100,7 +100,7 @@ const principles = [
     b: "Big enough to have a development director. Not big enough to have a technology department. That's the organization we design for, and the only one.",
   },
   {
-    t: "One flat price on the thing we can price.",
+    t: "One flat price on the thing we've priced.",
     b: `The visibility service is ${AEO_PRICE_PER_MONTH} a month for your first location, and ${AEO_EXTRA_LOCATION_PRICE_PER_MONTH} a month for each additional location. No setup fees, no hidden fees, no surprise line items. The rest is scoped with you, in writing, before any work starts.`,
   },
   {
@@ -111,12 +111,12 @@ const principles = [
 
 const audience = [
   {
-    role: "Executive directors",
-    body: "You need a straight answer on what AI should and shouldn't touch in your organization, and a way to explain that answer to the board in under ten minutes.",
+    role: "Development directors",
+    body: "You need fewer hours researching supporters and more hours talking to them, with a first message that already sounds like your organization.",
   },
   {
-    role: "Development directors",
-    body: "You need to know whether the people typing your cause into ChatGPT ever hear your name, and what to change on the website if they don't.",
+    role: "Executive directors",
+    body: "You need more gifts without more staff, and a straight answer on what AI should and shouldn't touch, in words you can repeat to the board.",
   },
   {
     role: "Board members",
@@ -134,8 +134,8 @@ const today = [
     body: "\"Which AI tools did you use this week?\" Don't scold. Just count. The number is probably higher than you think.",
   },
   {
-    step: "Get the free report.",
-    body: `It shows what ${AI_ENGINES.length} AI tools say about your organization right now, and the top fixes, in plain English. No card, no sales call required to read it.`,
+    step: "Count your lapsed donors.",
+    body: "Pull everyone who gave once and then stopped. That list is where RapportRadar starts, and it's usually longer than people expect.",
   },
 ] as const;
 
@@ -145,9 +145,9 @@ export default function HomePage() {
       <JsonLd
         data={webPageSchema({
           path: "/",
-          name: "Kind Logic Group: AI consulting for nonprofits",
+          name: "Kind Logic Group: donor tools and AI help for nonprofits",
           description:
-            "AI-answer visibility, AI use policy, and (soon) AI assistants for mission-driven nonprofits.",
+            "RapportRadar and AskReady donor tools, plus AI-answer visibility and AI use policy, for mission-driven nonprofits.",
         })}
       />
 
@@ -164,7 +164,7 @@ export default function HomePage() {
         <Container className="relative pb-24 pt-14 sm:pt-20 lg:pb-32 lg:pt-24">
           <Reveal>
             <SheetLabel index="01" tone="light">
-              For mission-driven organizations
+              For nonprofit development teams
             </SheetLabel>
           </Reveal>
 
@@ -172,35 +172,35 @@ export default function HomePage() {
               actual first-impression moment, not applied uniformly everywhere. */}
           <Reveal delay={80} variant="reveal-wipe">
             <h1 className="mt-10 max-w-[13.5ch] text-[clamp(2.9rem,7.6vw,6.6rem)] font-semibold leading-[0.98] text-white">
-              Somebody just asked an AI which nonprofit to support. Did it say{" "}
-              <em className="italic text-gold">your name?</em>
+              Spend the month <em className="italic text-gold">asking</em> donors, not researching them.
             </h1>
           </Reveal>
 
           <div className="mt-12 grid items-center gap-14 lg:mt-16 lg:grid-cols-12 lg:gap-8">
             <Reveal delay={160} className="lg:col-span-6">
               <p className="max-w-xl text-lg leading-8 text-white/75 sm:text-xl sm:leading-9">
-                Kind Logic Group helps nonprofits get found in AI answers, write an AI policy the
-                board will actually sign, and, soon, hand the busywork to assistants so more of
-                every dollar raised reaches the mission.
+                Kind Logic Group builds donor tools for nonprofits. RapportRadar works the
+                supporters you already have and is piloting now. AskReady, coming soon, brings new
+                likely donors every month. AI visibility and an AI policy course are there when
+                you want them.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <ButtonLink href={FREE_REPORT_URL} size="lg">
-                  See your AI visibility score
+                <ButtonLink href={BOOKING_URL} size="lg">
+                  Ask about the pilot
                 </ButtonLink>
-                <ButtonLink href={BOOKING_URL} variant="outline-light" size="lg">
-                  Book a 30-minute call
+                <ButtonLink href={FREE_REPORT_URL} variant="outline-light" size="lg">
+                  Check your AI visibility
                 </ButtonLink>
               </div>
               <p className="mt-4 text-sm text-white/55">
-                The score is free, and you can read it without talking to anyone first.
+                The visibility check is no obligation, and you can read it without talking to
+                anyone first.
               </p>
             </Reveal>
 
-            {/* The instrument: a real dial reading the six engines the AEO tool checks, not a
-                browser-chrome mockup of an AI answer. */}
+            {/* A sample RapportRadar profile card. The supporter is made up, and says so. */}
             <Reveal delay={240} className="lg:col-span-6">
-              <EngineDial />
+              <SampleProfile />
             </Reveal>
           </div>
 
@@ -214,18 +214,18 @@ export default function HomePage() {
                     than see. */}
                 <ul
                   className="reveal-stagger flex flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 text-[14px] font-semibold"
-                  aria-label="AI tools we check"
+                  aria-label="What RapportRadar gives you"
                 >
                   <li className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-text">
-                    <Crosshair size={12} /> We check
+                    <Crosshair size={12} /> For every name
                   </li>
-                  {AI_ENGINES.map((e) => (
+                  {["Best way to reach them", "Ready-to-send texts", "Ready-to-send emails", "A call script"].map((e) => (
                     <li key={e} className="flex items-center gap-2">
                       <span className="h-1.5 w-1.5 rounded-full bg-navy" aria-hidden />
                       {e}
                     </li>
                   ))}
-                  <li className="text-xs font-medium text-slate sm:ml-auto">every month, in your city, about your cause</li>
+                  <li className="text-xs font-medium text-slate sm:ml-auto">your team decides what goes out</li>
                 </ul>
               </div>
             </Reveal>
@@ -292,17 +292,17 @@ export default function HomePage() {
             ))}
           </ol>
 
-          {/* A second CTA, short trip down from the hero — the free report is the answer to the
-              three problems just above, so it earns a moment here rather than waiting until the
-              service ladder or the very bottom of the page. */}
+          {/* A second CTA, a short trip down from the hero: the AI visibility check answers the
+              question this section raises. */}
           <Reveal delay={100}>
             <div className="mt-16 flex flex-col items-start gap-5 border-t border-navy/15 pt-10 sm:flex-row sm:items-center sm:justify-between">
               <p className="max-w-md text-[15px] leading-7 text-slate">
-                You don&rsquo;t have to guess which of these apply to you. The free report shows
-                what {AI_ENGINES.length} AI tools say about your organization right now.
+                You don&rsquo;t have to guess whether AI tools name you. The AI visibility check
+                shows what {AI_ENGINES.length} of them say about your organization right now, with
+                no obligation.
               </p>
               <ButtonLink href={FREE_REPORT_URL} size="lg" className="shrink-0">
-                See your AI visibility score
+                Check your AI visibility
               </ButtonLink>
             </div>
           </Reveal>
@@ -323,8 +323,8 @@ export default function HomePage() {
                   <SectionHeading
                     index="03"
                     eyebrow="How we help"
-                    title="Three things you can run. One on the way."
-                    lede="In the order most organizations need them. Start with the cheapest, fastest thing that tells you something true about your situation."
+                    title="Two donor tools first. Three add-ons when you're ready."
+                    lede="Start where the money already is: the supporters who gave before. Add AI visibility, an AI policy or an audit when they'd help."
                     className="max-w-3xl"
                   />
                   <dl className="hidden shrink-0 grid-cols-3 gap-px border border-navy/20 bg-navy/20 text-[11px] font-bold uppercase tracking-[0.16em] sm:grid lg:grid-cols-1">
@@ -409,11 +409,11 @@ export default function HomePage() {
                   <Link href="/services" className="font-semibold text-navy underline decoration-gold underline-offset-4">
                     How we help
                   </Link>
-                  . The one real price is on the{" "}
+                  . The one set price is on the{" "}
                   <Link href="/pricing" className="font-semibold text-navy underline decoration-gold underline-offset-4">
                     pricing page
                   </Link>
-                  . We haven&rsquo;t invented the others yet.
+                  . AI assistants for staff are on the roadmap too.
                 </p>
               </div>
             </div>
@@ -438,8 +438,9 @@ export default function HomePage() {
                       Plenty of consultants will study your organization, present findings, and
                       leave you a PDF. The PDF goes in a folder. The folder goes in a drawer. We
                       built the firm around a different rule: everything we sell is something you
-                      run. A report that shows up every month. A policy your board votes on.
-                      Assistants that answer the phone. If it can&rsquo;t be used on a Tuesday, we
+                      run. A donor list your team can work the same day. A report that shows up
+                      every month. A policy your board votes on. If it can&rsquo;t be used on a
+                      Tuesday, we
                       don&rsquo;t offer it.
                     </>
                   }
@@ -471,7 +472,7 @@ export default function HomePage() {
                   </p>
                   <div>
                     <Dimension className="text-navy/70" align="left">
-                      report real strategic impact from AI
+                      report major gains toward their mission from AI
                     </Dimension>
                     <p className="mt-3 text-base leading-7 text-ink">
                       even though 92% use it. A tool is not a strategy. The gap between those two
@@ -495,7 +496,7 @@ export default function HomePage() {
               index="05"
               eyebrow="Who we serve"
               title="Nonprofits in the in-between."
-              lede="Not so small you're doing everything yourself with no spare afternoon — the free report is still yours to use either way. Not so large you already have a technology team of your own. In between is where a small firm can change the most with the least."
+              lede="Big enough to have a donor list worth working. Not so large you already have a research team and a technology department of your own. In between is where a small firm can change the most with the least."
             />
           </Reveal>
 
@@ -531,7 +532,7 @@ export default function HomePage() {
                 index="06"
                 eyebrow="Why now"
                 title="The cost of waiting is quiet."
-                lede="Nothing breaks. No error message. The phone doesn't ring less; it just rings less than it would have. Meanwhile funders are starting to ask about AI governance in the application itself."
+                lede="Nothing breaks. No error message. A lapsed donor just stays lapsed, and a new one gives somewhere else. Meanwhile funders have started asking about AI governance in the application itself."
               />
               <blockquote className="mt-10 border-l-2 border-coral pl-5">
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-coral-text">Already in the fine print</p>
@@ -557,9 +558,9 @@ export default function HomePage() {
                 ))}
               </ol>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <ButtonLink href={FREE_REPORT_URL}>Get the free report</ButtonLink>
+                <ButtonLink href={BOOKING_URL}>Ask about the pilot</ButtonLink>
                 <ButtonLink href="/services" variant="ghost">
-                  Or read how the service works first
+                  Or read how it works first
                 </ButtonLink>
               </div>
             </Reveal>
@@ -574,19 +575,19 @@ export default function HomePage() {
           <Reveal>
             <SheetLabel index="07">Start small, start today</SheetLabel>
             <h2 className="mt-8 max-w-[16ch] text-[40px] font-semibold leading-[1.02] sm:text-[52px] lg:text-[68px]">
-              Find out what the AI tools say about you. <em className="italic text-gold-deep">Then</em> decide.
+              Start with the donors who <em className="italic text-gold-deep">already</em> said yes.
             </h2>
             <p className="mt-6 max-w-xl text-lg leading-8 text-slate">
-              The free report runs the same checks the monthly service does, once, and lists the
-              top fixes. If it says you&rsquo;re fine, you&rsquo;ll know. If it doesn&rsquo;t,
-              you&rsquo;ll know what to do first.
+              RapportRadar is piloting now. Book a 30-minute call and we&rsquo;ll walk through
+              how it would work on your list. If you&rsquo;d rather start smaller, the AI
+              visibility check is no obligation and you can read it on your own.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href={FREE_REPORT_URL} size="lg">
-                See your AI visibility score
+              <ButtonLink href={BOOKING_URL} size="lg">
+                Book a 30-minute call
               </ButtonLink>
-              <ButtonLink href={BOOKING_URL} variant="secondary" size="lg">
-                Talk it through first
+              <ButtonLink href={FREE_REPORT_URL} variant="secondary" size="lg">
+                Check your AI visibility
               </ButtonLink>
             </div>
           </Reveal>

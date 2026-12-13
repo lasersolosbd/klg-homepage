@@ -56,7 +56,7 @@ export function SiteFooter() {
           <ul className="space-y-2.5 text-white/85">
             <li>
               <a href={FREE_REPORT_URL} className="hover:text-white hover:underline" rel="noopener">
-                Free AI visibility report
+                AI visibility check (no obligation)
               </a>
             </li>
             <li>

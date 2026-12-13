@@ -26,7 +26,7 @@ export default function PrivacyPage() {
           <a href={AEO_TOOL_URL} target="_blank" rel="noopener">
             {AEO_TOOL_URL.replace(/^https?:\/\//, "")}
           </a>{" "}
-          has its own privacy policy for the free report and tracking service; this one covers
+          has its own privacy policy for the no-cost report and tracking service; this one covers
           this site, including its contact form.
         </p>
 

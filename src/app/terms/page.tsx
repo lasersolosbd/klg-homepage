@@ -28,7 +28,7 @@ export default function TermsPage() {
         <h2>Our services</h2>
         <p>
           We provide AI consulting for nonprofits: AI-answer visibility reporting and tracking, AI
-          use policy development, and, as they become available, AI assistants for staff. Our free
+          use policy development, and, as they become available, AI assistants for staff. Our no-cost
           AI visibility report and its ongoing tracking service are run through our AI visibility
           tool at{" "}
           <a href={AEO_TOOL_URL} target="_blank" rel="noopener">

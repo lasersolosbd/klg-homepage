@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { AUDIENCE, BRAND_NAME } from "@/lib/config";
 
-export const alt = `${BRAND_NAME}: AI consulting for ${AUDIENCE}`;
+export const alt = `${BRAND_NAME}: donor tools and AI help for ${AUDIENCE}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -59,10 +59,10 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
           <div style={{ display: "flex", fontSize: 64, lineHeight: 1.04, fontWeight: 600, maxWidth: 900 }}>
-            Somebody just asked an AI which nonprofit to support. Did it say your name?
+            Spend the month asking donors, not researching them.
           </div>
           <div style={{ display: "flex", fontSize: 26, color: "rgba(255,255,255,0.72)", fontFamily: "Helvetica, Arial, sans-serif", maxWidth: 820 }}>
-            {`AI visibility, AI policy, and AI assistants for ${AUDIENCE}.`}
+            {`RapportRadar, AskReady, AI visibility and AI policy for ${AUDIENCE}.`}
           </div>
         </div>
         <div
@@ -77,7 +77,7 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex" }}>Longmont, Colorado</div>
-          <div style={{ display: "flex" }}>Free AI visibility report</div>
+          <div style={{ display: "flex" }}>RapportRadar pilot now open</div>
         </div>
       </div>
     ),

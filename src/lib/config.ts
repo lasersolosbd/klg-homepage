@@ -2,7 +2,7 @@
 
 export const BRAND_NAME = "Kind Logic Group";
 export const BRAND_SHORT = "KLG";
-export const BRAND_TAGLINE = "AI for mission-driven organizations";
+export const BRAND_TAGLINE = "Donor tools and AI help for mission-driven organizations";
 
 // Public origin, used for canonical URLs, sitemap, robots and structured data.
 // Set NEXT_PUBLIC_SITE_URL once the real domain is connected. Until then the Vercel
@@ -10,7 +10,7 @@ export const BRAND_TAGLINE = "AI for mission-driven organizations";
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://klg-homepage.vercel.app";
 
 // The AEO visibility tool is a separate site. This homepage links to it; it never re-implements it.
-export const AEO_TOOL_URL = process.env.NEXT_PUBLIC_AEO_TOOL_URL ?? "https://aeo-report-site.vercel.app";
+export const AEO_TOOL_URL = process.env.NEXT_PUBLIC_AEO_TOOL_URL ?? "https://report.kindlogicgroup.com";
 export const FREE_REPORT_URL = `${AEO_TOOL_URL}/#get-report`;
 
 // Where "Book a call" goes. Mark's existing public Calendly link is used until a KLG-specific
@@ -38,8 +38,8 @@ export const AEO_EXTRA_LOCATION_PRICE_PER_MONTH = "$49";
 // Freshness signal. Bump this whenever page copy changes; it feeds the visible "Last updated"
 // line, the article:modified_time meta tag and dateModified in JSON-LD (all three are what the
 // AEO readiness check reads).
-export const LAST_UPDATED = "2026-11-08";
-export const LAST_UPDATED_LABEL = "September 30, 2026";
+export const LAST_UPDATED = "2026-12-13";
+export const LAST_UPDATED_LABEL = "December 13, 2026";
 
 // Location and service area, written in plain text on the site (readiness check: location visible).
 export const HOME_CITY = "Longmont";

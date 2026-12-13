@@ -17,8 +17,8 @@ import {
 import { webPageSchema } from "@/lib/schema";
 import { STATS } from "@/lib/stats";
 
-const TITLE = "How we help: AI visibility, AI policy, and AI assistants for nonprofits";
-const DESCRIPTION = `Three services nonprofits actually run: a ${AEO_PRICE_PER_MONTH}/month AI visibility report across ${AI_ENGINES.length} AI tools (${AEO_EXTRA_LOCATION_PRICE_PER_MONTH}/month per additional location), a guided AI use policy course for executive teams and boards, and AI assistants for staff (coming soon).`;
+const TITLE = "How we help: RapportRadar and AskReady donor tools, plus AI visibility and AI policy for nonprofits";
+const DESCRIPTION = `Two donor tools first: RapportRadar (piloting now) for the supporters you already have, and AskReady (coming soon) for new likely donors each month. Then add-ons: a ${AEO_PRICE_PER_MONTH}/month AI visibility report across ${AI_ENGINES.length} AI tools (${AEO_EXTRA_LOCATION_PRICE_PER_MONTH}/month per additional location), a guided AI use policy course for executive teams and boards, and AI assistants for staff (coming soon).`;
 
 export const metadata: Metadata = {
   title: "How we help",
@@ -28,10 +28,12 @@ export const metadata: Metadata = {
 };
 
 const stages = [
-  ["#visibility", "01", "AI visibility"],
-  ["#policy", "02", "AI policy course"],
-  ["#retainer", "03", "The monthly habit"],
-  ["#assistants", "04", "AI assistants"],
+  ["#rapportradar", "01", "RapportRadar"],
+  ["#askready", "02", "AskReady"],
+  ["#visibility", "03", "AI visibility"],
+  ["#policy", "04", "AI policy course"],
+  ["#retainer", "05", "The monthly habit"],
+  ["#assistants", "06", "AI assistants"],
 ] as const;
 
 function Stage({
@@ -168,7 +170,7 @@ export default function ServicesPage() {
           <Reveal>
             <SheetLabel index="S-01">How we help</SheetLabel>
             <h1 className="mt-8 max-w-[14ch] text-[44px] font-semibold leading-[1.0] sm:text-[60px] lg:text-[76px]">
-              Three things you can run. <em className="italic text-gold-deep">One</em> on the way.
+              Two donor tools first. <em className="italic text-gold-deep">Then</em> the add-ons.
             </h1>
             <p className="mt-7 max-w-2xl text-lg leading-8 text-slate">
               Each one is a thing your organization operates, not a recommendation you file. Here
@@ -178,7 +180,7 @@ export default function ServicesPage() {
           <Reveal delay={100} className="mt-14">
             <nav aria-label="On this page">
               <TickRule className="text-navy/40" />
-              <ol className="grid grid-cols-2 gap-x-6 gap-y-4 pt-4 sm:grid-cols-4">
+              <ol className="grid grid-cols-2 gap-x-6 gap-y-4 pt-4 sm:grid-cols-3 lg:grid-cols-6">
                 {stages.map(([href, n, label]) => (
                   <li key={href}>
                     <a href={href} className="group flex items-start gap-3 text-[14px] font-semibold text-navy">
@@ -197,12 +199,73 @@ export default function ServicesPage() {
 
       <Container className="mt-16">
         <Stage
-          id="visibility"
+          id="rapportradar"
           step="01"
-          kicker="Start here"
+          kicker="Piloting now"
           tone="gold"
+          title="RapportRadar: work the supporters you already have"
+          price="In pilot. Pilot pricing is agreed with each organization in writing before work starts."
+          intro={
+            <>
+              <p>
+                Your lapsed donors already said yes once. Most of them just never heard from you
+                the right way.
+              </p>
+              <p>
+                RapportRadar takes the contact list you already have, one location at a time, and
+                shows your development team how each supporter likes to be contacted. Then it
+                hands you ready-to-send texts, emails and a call script for every name. Your team
+                reads them, makes them their own, and decides what goes out.
+              </p>
+            </>
+          }
+          get={[
+            "A profile for each supporter: the best way and time to reach them, and the tone that fits",
+            "Ready-to-send texts and emails, plus a call script, for every name",
+            "Lapsed donors first, because they already said yes once",
+            "Results you can export to the donor database you already use",
+          ]}
+          who="Development directors with a list of past donors and not enough hours to research each one. Organizations with more than one location, where each location works its own list."
+          first="Book a call. We'll talk through your list, where it lives today, and whether the pilot is a fit."
+          cta={{ label: "Ask about the pilot", href: BOOKING_URL }}
+        />
+
+        <Stage
+          id="askready"
+          step="02"
+          kicker="Coming soon"
+          tone="teal"
+          title="AskReady: your next 25 donors, ready to ask"
+          price="Not for sale yet. Opens after the RapportRadar pilot."
+          intro={
+            <>
+              <p>
+                What if your development director started every month with 25 new people who fit
+                your mission, ranked, with the first message already written?
+              </p>
+              <p>
+                AskReady does the research so your team can spend the month asking. Each location
+                gets its own list.
+              </p>
+            </>
+          }
+          get={[
+            "About 25 new likely donors a month for each location",
+            "Ranked by how well they fit your mission",
+            "A first message drafted for each one",
+          ]}
+          who="Organizations that have worked their existing list and need new names to keep growing."
+          first="Get on the early list. We'll write when it opens, with honest timing."
+          cta={{ label: "Get on the early list", href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("AskReady early list")}` }}
+        />
+
+        <Stage
+          id="visibility"
+          step="03"
+          kicker="Add-on"
+          tone="navy"
           title="AI visibility for your organization"
-          price={`${AEO_PRICE_PER_MONTH} per month for your first location, flat. ${AEO_EXTRA_LOCATION_PRICE_PER_MONTH} per month for each additional location. No setup fees. Free first report.`}
+          price={`${AEO_PRICE_PER_MONTH} per month for your first location, flat. ${AEO_EXTRA_LOCATION_PRICE_PER_MONTH} per month for each additional location. No setup fees. No-obligation first report.`}
           intro={
             <>
               <p>
@@ -228,8 +291,8 @@ export default function ServicesPage() {
             "Month-over-month tracking so you can see what moved",
           ]}
           who="Any nonprofit that depends on people finding it: donors, volunteers, referrals, clients. Especially organizations with a common cause name (food bank, habitat, humane society) where look-alikes get the credit."
-          first="Run the free report. It takes the same checks and shows the top fixes. If the answer is already good, you'll know, and you can stop there."
-          cta={{ label: "See your score, free", href: FREE_REPORT_URL }}
+          first="Run the visibility check. It's no obligation, runs the same checks once, and shows the top fixes. If the answer is already good, you'll know, and you can stop there."
+          cta={{ label: "Check your score", href: FREE_REPORT_URL }}
           aside={
             <Figure
               figure={STATS.aiOverviewClicks.figure}
@@ -242,8 +305,8 @@ export default function ServicesPage() {
 
         <Stage
           id="policy"
-          step="02"
-          kicker="Governance, not a gadget"
+          step="04"
+          kicker="Add-on: governance, not a gadget"
           tone="teal"
           title="AI policy, a guided course for your executive team and board"
           price="Priced per organization. Ask us."
@@ -278,8 +341,8 @@ export default function ServicesPage() {
             <div className="grid gap-10 sm:grid-cols-2 sm:gap-8">
               <Figure
                 figure={STATS.shadowAi.figure}
-                label="use unapproved AI tools"
-                note="of nonprofit staff and executives, by their own report."
+                label="use AI outside the rules"
+                note="of nonprofit staff and executives surveyed said they use AI informally, outside their organization's guidance."
                 cite={{ source: STATS.shadowAi.sourceShort, url: STATS.shadowAi.url }}
               />
               <blockquote className="border-l-2 border-coral pl-5">
@@ -293,7 +356,7 @@ export default function ServicesPage() {
 
         <Stage
           id="retainer"
-          step="03"
+          step="05"
           kicker="The monthly habit"
           tone="navy"
           title="Keep the visibility going"
@@ -318,14 +381,14 @@ export default function ServicesPage() {
             "Priority order that always starts with whatever is blocking AI tools outright",
             "One flat price per location, no setup fees. Cancel when you like.",
           ]}
-          who="Organizations that have run the free report and want the fixes made and kept made, without adding it to anyone's job description."
-          first="Start with the free report. If you subscribe, the first month's to-do list is usually the longest; it gets shorter from there."
+          who="Organizations that have run the visibility check and want the fixes made and kept made, without adding it to anyone's job description."
+          first="Start with the visibility check. If you subscribe, the first month's to-do list is usually the longest; it gets shorter from there."
           cta={{ label: "See pricing", href: "/pricing" }}
         />
 
         <Stage
           id="assistants"
-          step="04"
+          step="06"
           kicker="Coming soon"
           tone="muted"
           last
@@ -337,14 +400,13 @@ export default function ServicesPage() {
                 Every nonprofit has a pile of work that is necessary, repetitive, and paid for with
                 donor dollars: acknowledgment letters, the after-hours phone, the first draft of the
                 board packet, the &ldquo;did you get my email&rdquo; follow-ups. We are building
-                assistants that take that pile, under the policy you set in step two, so the people
+                assistants that take that pile, under the policy you set in the course, so the people
                 you already pay can spend their hours on the work only people can do.
               </p>
               <p>
                 We are not selling this yet. We would rather ship it right than early.{" "}
-                {STATS.randFailure.figure} {STATS.randFailure.claim.replace(/\.$/, "")}, mostly
-                because they were sold before they were understood. If you want to be part of the
-                early group, tell us.
+                {STATS.randFailure.claim} Many of those were sold before they were understood. If
+                you want to be part of the early group, tell us.
               </p>
             </>
           }
@@ -352,7 +414,7 @@ export default function ServicesPage() {
             "An early look when it's ready, and a say in what it does first",
             "Honest timelines by email, not a countdown page",
           ]}
-          who="Organizations already running the visibility service or the policy course, with one or two clear, repetitive processes they'd like off a human's desk."
+          who="Organizations already using one of our tools or the policy course, with one or two clear, repetitive processes they'd like off a human's desk."
           first="Write down the three most repetitive tasks in your office and roughly how many hours a week they eat. Send us the list. That's the whole application."
           cta={{ label: "Get on the early list", href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("AI assistants early list")}` }}
           aside={<Cite source={STATS.randFailure.source} url={STATS.randFailure.url} />}
@@ -368,9 +430,10 @@ export default function ServicesPage() {
               <div className="lg:col-span-7">
                 <h2 className="text-[34px] font-semibold leading-tight text-white sm:text-[44px]">Not sure which one you need?</h2>
                 <p className="mt-4 max-w-2xl text-lg leading-8 text-white/75">
-                  Most organizations start with the free report because it costs nothing and tells
-                  you something true. If the policy question is more urgent, say so on the call and
-                  we&rsquo;ll start there.
+                  Most development teams start with the RapportRadar pilot. If you&rsquo;d rather
+                  start smaller, the AI visibility check is no obligation and tells you something
+                  true. If the policy question is more urgent, say so on the call and we&rsquo;ll
+                  start there.
                 </p>
                 <p className="mt-6 text-sm text-white/55">
                   Wondering what the check looks like from the inside?{" "}
@@ -381,9 +444,9 @@ export default function ServicesPage() {
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-                <ButtonLink href={FREE_REPORT_URL}>See your AI visibility score</ButtonLink>
-                <ButtonLink href={BOOKING_URL} variant="outline-light">
-                  Book a 30-minute call
+                <ButtonLink href={BOOKING_URL}>Book a 30-minute call</ButtonLink>
+                <ButtonLink href={FREE_REPORT_URL} variant="outline-light">
+                  Check your AI visibility
                 </ButtonLink>
               </div>
             </div>

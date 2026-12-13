@@ -16,7 +16,7 @@ export default function NotFound() {
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href="/">Back to the homepage</ButtonLink>
           <ButtonLink href={FREE_REPORT_URL} variant="secondary">
-            See your AI visibility score
+            Check your AI visibility
           </ButtonLink>
         </div>
       </Container>

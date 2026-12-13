@@ -37,7 +37,7 @@ const steps = [
   },
   {
     t: "You leave with a next step.",
-    b: "Usually the free report, sometimes the policy course, occasionally \"you're fine, call us next year.\" Written down, in an email, the same day.",
+    b: "Usually the RapportRadar pilot or the AI visibility check, sometimes the policy course, occasionally \"you're fine, call us next year.\" Written down, in an email, the same day.",
   },
 ] as const;
 
@@ -120,7 +120,7 @@ export default function ContactPage() {
                   </p>
                   <div className="mt-4">
                     <ButtonLink href={FREE_REPORT_URL} variant="outline-light">
-                      Get the free report
+                      Check your AI visibility
                     </ButtonLink>
                   </div>
                 </div>

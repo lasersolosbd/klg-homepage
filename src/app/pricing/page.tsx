@@ -17,7 +17,7 @@ import {
 import { webPageSchema } from "@/lib/schema";
 
 const TITLE = `Pricing: ${AEO_PRICE_PER_MONTH}/month AI visibility for nonprofits, policy course scoped per organization`;
-const DESCRIPTION = `One flat price for the AI visibility service (${AEO_PRICE_PER_MONTH} a month for your first location, ${AEO_EXTRA_LOCATION_PRICE_PER_MONTH} a month for each additional location, free first report). No setup fees or hidden fees. The AI policy course is scoped per organization. AI assistants are on the roadmap.`;
+const DESCRIPTION = `One flat price for the AI visibility service (${AEO_PRICE_PER_MONTH} a month for your first location, ${AEO_EXTRA_LOCATION_PRICE_PER_MONTH} a month for each additional location, no-obligation first report). No setup fees or hidden fees. The AI policy course is scoped per organization. RapportRadar is in pilot and AskReady is coming soon.`;
 
 export const metadata: Metadata = {
   title: "Pricing",
@@ -41,7 +41,11 @@ const faq = [
   },
   {
     q: "What if we're a small organization?",
-    a: "Run the free report anyway. It's genuinely free and the fixes are yours to make. If you subscribe later, the price is the same.",
+    a: "Run the visibility check anyway. It's no obligation, costs nothing, and the fixes are yours to make. If you subscribe later, the price is the same.",
+  },
+  {
+    q: "What do RapportRadar and AskReady cost?",
+    a: "RapportRadar is in pilot, and pilot pricing is agreed with each organization in writing before any work starts. AskReady isn't for sale yet. Both will get a posted price once the pilot is done.",
   },
 ] as const;
 
@@ -81,7 +85,7 @@ export default function PricingPage() {
                 {" "}per month.
               </p>
               <p className="mt-2 text-[15px] leading-7 text-slate">
-                Free first report. Month to month. No setup fees, no hidden fees, no extra charges.
+                No-obligation first report. Month to month. No setup fees, no hidden fees, no extra charges.
               </p>
             </Reveal>
           </div>
@@ -125,7 +129,7 @@ export default function PricingPage() {
                 ))}
               </ol>
               <div className="mt-8">
-                <ButtonLink href={FREE_REPORT_URL}>See your score, free</ButtonLink>
+                <ButtonLink href={FREE_REPORT_URL}>Check your score</ButtonLink>
               </div>
             </Reveal>
 
@@ -162,7 +166,7 @@ export default function PricingPage() {
               <p className="mt-7 border-t border-navy/15 pt-6 text-[15px] leading-7 text-ink">
                 When it&rsquo;s ready it will be priced the same way as everything else: written
                 down, agreed before work starts, and cheaper than the staff hours it gives back.
-                Until then, the early list is free.
+                Until then, joining the early list commits you to nothing.
               </p>
               <div className="mt-8">
                 <ButtonLink
@@ -177,8 +181,8 @@ export default function PricingPage() {
           </div>
 
           <p className="mt-10 text-sm text-slate">
-            Stage 03, keeping the visibility going, is the monthly part of stage 01. It is not a
-            separate price.
+            The monthly checks are part of the AI visibility price. They are not a separate
+            charge.
           </p>
 
           <Reveal delay={200} className="mt-16 lg:mt-24">

@@ -24,8 +24,8 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const TITLE = "AI consulting for nonprofits: get found in AI answers, set an AI policy your board will sign";
-const DESCRIPTION = `Kind Logic Group helps ${AUDIENCE} show up correctly when people ask ChatGPT, Claude, Gemini or Google about their cause, and write an AI use policy the board actually adopts. Plain English, flat pricing, based in Longmont, Colorado.`;
+const TITLE = "Donor tools and AI help for nonprofits: RapportRadar, AskReady, AI visibility and AI policy";
+const DESCRIPTION = `Kind Logic Group builds donor tools for ${AUDIENCE}: RapportRadar (piloting now) helps your team re-engage the supporters you already have, and AskReady (coming soon) brings new likely donors each month. Add-ons cover AI visibility and an AI use policy. Plain English, based in Longmont, Colorado.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

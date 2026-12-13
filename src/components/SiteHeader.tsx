@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Logo } from "@/components/Logo";
 import { ButtonLink } from "@/components/Buttons";
-import { FREE_REPORT_URL, NAV_LINKS } from "@/lib/config";
+import { BOOKING_URL, NAV_LINKS } from "@/lib/config";
 
 // Navy header on every page. On the homepage it merges into the navy hero so the top of the
 // site reads as one composition; on the cream subpages it is the title bar of the sheet.
@@ -39,9 +39,9 @@ export function SiteHeader() {
 
         <div className="flex shrink-0 items-center gap-2">
           <div className="hidden sm:block">
-            <ButtonLink href={FREE_REPORT_URL}>
-              <span className="lg:hidden">Free report</span>
-              <span className="hidden lg:inline">See your AI visibility score</span>
+            <ButtonLink href={BOOKING_URL}>
+              <span className="lg:hidden">Book a call</span>
+              <span className="hidden lg:inline">Ask about the pilot</span>
             </ButtonLink>
           </div>
           <button
@@ -74,8 +74,8 @@ export function SiteHeader() {
             </Link>
           ))}
           <div className="py-3 sm:hidden">
-            <ButtonLink href={FREE_REPORT_URL} className="w-full">
-              See your AI visibility score
+            <ButtonLink href={BOOKING_URL} className="w-full">
+              Ask about the pilot
             </ButtonLink>
           </div>
         </nav>
