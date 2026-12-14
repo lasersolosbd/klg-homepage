@@ -35,6 +35,14 @@ export const AEO_PRICE_PER_MONTH = "$579";
 // Anywhere the site shows the $579, it must also say this (decided by Mark, 2026-11-08).
 export const AEO_EXTRA_LOCATION_PRICE_PER_MONTH = "$49";
 
+// AskReady (weekly grant search) add-on. One posted price, same for every organization.
+export const ASKREADY_PRICE_PER_MONTH = "$199";
+
+// Where "Start AskReady" goes: the GoHighLevel order page for the AskReady add-on.
+// Override with NEXT_PUBLIC_ASKREADY_ORDER_URL if the checkout path changes.
+export const ASKREADY_ORDER_URL =
+  process.env.NEXT_PUBLIC_ASKREADY_ORDER_URL ?? "https://pay.kindlogicgroup.com/askready";
+
 // Freshness signal. Bump this whenever page copy changes; it feeds the visible "Last updated"
 // line, the article:modified_time meta tag and dateModified in JSON-LD (all three are what the
 // AEO readiness check reads).
