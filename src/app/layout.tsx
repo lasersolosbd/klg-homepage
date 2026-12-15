@@ -24,8 +24,8 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const TITLE = "Donor tools and AI help for nonprofits: RapportRadar, AskReady, AI visibility and AI policy";
-const DESCRIPTION = `Kind Logic Group builds donor tools for ${AUDIENCE}: RapportRadar (piloting now) helps your team re-engage the supporters you already have, and AskReady (coming soon) brings new likely donors each month. Add-ons cover AI visibility and an AI use policy. Plain English, based in Longmont, Colorado.`;
+const TITLE = "Donor and grant tools and AI help for nonprofits: RapportRadar, DonorSpotlight, AskReady, AI visibility and AI policy";
+const DESCRIPTION = `Kind Logic Group builds donor tools for ${AUDIENCE}: RapportRadar (piloting now) helps your team re-engage the supporters you already have, DonorSpotlight (coming soon) brings new likely donors each month, and AskReady (coming soon) finds grants that fit you every week. Add-ons cover AI visibility and an AI use policy. Plain English, based in Longmont, Colorado.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

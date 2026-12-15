@@ -17,8 +17,8 @@ import {
 import { webPageSchema } from "@/lib/schema";
 import { STATS } from "@/lib/stats";
 
-const TITLE = "How we help: RapportRadar and AskReady donor tools, plus AI visibility and AI policy for nonprofits";
-const DESCRIPTION = `Two donor tools first: RapportRadar (piloting now) for the supporters you already have, and AskReady (coming soon) for new likely donors each month. Then add-ons: a ${AEO_PRICE_PER_MONTH}/month AI visibility report across ${AI_ENGINES.length} AI tools (${AEO_EXTRA_LOCATION_PRICE_PER_MONTH}/month per additional location), a guided AI use policy course for executive teams and boards, and AI assistants for staff (coming soon).`;
+const TITLE = "How we help: RapportRadar, DonorSpotlight and AskReady, plus AI visibility and AI policy for nonprofits";
+const DESCRIPTION = `Donor and grant tools first: RapportRadar (piloting now) for the supporters you already have, DonorSpotlight (coming soon) for new likely donors each month, and AskReady (coming soon) for grants that fit you every week. Then add-ons: a ${AEO_PRICE_PER_MONTH}/month AI visibility report across ${AI_ENGINES.length} AI tools (${AEO_EXTRA_LOCATION_PRICE_PER_MONTH}/month per additional location), a guided AI use policy course for executive teams and boards, and AI assistants for staff (coming soon).`;
 
 export const metadata: Metadata = {
   title: "How we help",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
 
 const stages = [
   ["#rapportradar", "01", "RapportRadar"],
-  ["#askready", "02", "AskReady"],
+  ["#donorspotlight", "02", "DonorSpotlight"],
   ["#visibility", "03", "AI visibility"],
   ["#policy", "04", "AI policy course"],
   ["#retainer", "05", "The monthly habit"],
@@ -231,11 +231,11 @@ export default function ServicesPage() {
         />
 
         <Stage
-          id="askready"
+          id="donorspotlight"
           step="02"
           kicker="Coming soon"
           tone="teal"
-          title="AskReady: your next 25 donors, ready to ask"
+          title="DonorSpotlight: your next 25 donors, ready to ask"
           price="Not for sale yet. Opens after the RapportRadar pilot."
           intro={
             <>
@@ -244,8 +244,9 @@ export default function ServicesPage() {
                 your mission, ranked, with the first message already written?
               </p>
               <p>
-                AskReady does the research so your team can spend the month asking. Each location
-                gets its own list.
+                DonorSpotlight does the research so your team can spend the month asking. Each
+                location gets its own list. AskReady, our weekly grant search ($199 a month), opens
+                alongside it.
               </p>
             </>
           }
@@ -256,7 +257,7 @@ export default function ServicesPage() {
           ]}
           who="Organizations that have worked their existing list and need new names to keep growing."
           first="Get on the early list. We'll write when it opens, with honest timing."
-          cta={{ label: "Get on the early list", href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("AskReady early list")}` }}
+          cta={{ label: "Get on the early list", href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("DonorSpotlight early list")}` }}
         />
 
         <Stage

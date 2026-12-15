@@ -29,30 +29,39 @@ const ladder = [
     name: "RapportRadar",
     kicker: "Piloting now",
     price: "In pilot. Pricing is set with each organization during the pilot.",
-    body: "Start with the supporters you already have. RapportRadar shows your development team how each one likes to be contacted, then hands you ready-to-send texts, emails and a call script for every name. It starts with lapsed donors, because they already said yes once.",
+    body: "Start with the supporters you already have. RapportRadar shows your development team how each one likes to be contacted, then hands you ready-to-send texts, emails and a call script for every name. It starts with lapsed donors, because they already said yes once. Deep Dossier, a deeper briefing on one major-gift prospect, is part of the same pilot.",
     cta: { label: "Ask about the pilot", href: BOOKING_URL },
     tone: "gold",
   },
   {
     step: "02",
-    name: "AskReady",
+    name: "DonorSpotlight",
     kicker: "Coming soon",
     price: "Not for sale yet. Opens after the RapportRadar pilot.",
-    body: "Your next 25 donors, ready to ask. Each month, each location gets a ranked list of new people who fit your mission, with the first message already written. AskReady does the research so your team can spend the month asking.",
-    cta: { label: "Get on the early list", href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("AskReady early list")}` },
+    body: "Your next 25 donors, ready to ask. Each month, each location gets a ranked list of new people who fit your mission, with the first message already written. DonorSpotlight does the research so your team can spend the month asking.",
+    cta: { label: "Get on the early list", href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("DonorSpotlight early list")}` },
     tone: "teal",
   },
   {
     step: "03",
+    name: "AskReady",
+    kicker: "Coming soon",
+    price: "$199/month, month to month.",
+    body: "The grants that fit you, every week. AskReady searches widely for grants that match your work and sends a short list, with a one-page summary of why each one fits and anything to watch for.",
+    cta: { label: "Get on the early list", href: `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("AskReady early list")}` },
+    tone: "teal",
+  },
+  {
+    step: "04",
     name: "AI visibility",
     kicker: "Add-on",
     price: `${AEO_PRICE_PER_MONTH}/month for your first location, flat. ${AEO_EXTRA_LOCATION_PRICE_PER_MONTH}/month per additional location.`,
-    body: `Every month we ask ${AI_ENGINES.length} AI tools the questions your donors and clients ask, in your city, about your cause. You get a plain-English report of what they said, who they named instead of you, and a short list of fixes. AI answers shift from month to month, so the report keeps checking.`,
+    body: `Every two weeks we ask ${AI_ENGINES.length} AI tools the questions your donors and clients ask, in your city, about your cause. Each month you get a plain-English report of what they said, who they named instead of you, and a short list of fixes. AI answers shift often, so the checks keep running.`,
     cta: { label: "Check your score", href: FREE_REPORT_URL },
     tone: "navy",
   },
   {
-    step: "04",
+    step: "05",
     name: "AI policy, guided",
     kicker: "Add-on",
     price: "Priced per organization",
@@ -61,7 +70,7 @@ const ladder = [
     tone: "coral",
   },
   {
-    step: "05",
+    step: "06",
     name: "AI consulting",
     kicker: "Do you even need this?",
     price: "Scoped after a short audit",
@@ -72,7 +81,7 @@ const ladder = [
 ] as const;
 
 // Stair-step indents for the plan rail, one static class per stage so Tailwind can see them.
-const indent = ["lg:pl-0", "lg:pl-12", "lg:pl-24", "lg:pl-36", "lg:pl-48"] as const;
+const indent = ["lg:pl-0", "lg:pl-10", "lg:pl-20", "lg:pl-30", "lg:pl-40", "lg:pl-50"] as const;
 
 const friction = [
   {
@@ -147,7 +156,7 @@ export default function HomePage() {
           path: "/",
           name: "Kind Logic Group: donor tools and AI help for nonprofits",
           description:
-            "RapportRadar and AskReady donor tools, plus AI-answer visibility and AI use policy, for mission-driven nonprofits.",
+            "RapportRadar, DonorSpotlight and AskReady donor and grant tools, plus AI-answer visibility and AI use policy, for mission-driven nonprofits.",
         })}
       />
 
@@ -179,10 +188,10 @@ export default function HomePage() {
           <div className="mt-12 grid items-center gap-14 lg:mt-16 lg:grid-cols-12 lg:gap-8">
             <Reveal delay={160} className="lg:col-span-6">
               <p className="max-w-xl text-lg leading-8 text-white/75 sm:text-xl sm:leading-9">
-                Kind Logic Group builds donor tools for nonprofits. RapportRadar works the
-                supporters you already have and is piloting now. AskReady, coming soon, brings new
-                likely donors every month. AI visibility and an AI policy course are there when
-                you want them.
+                Kind Logic Group builds donor and grant tools for nonprofits. RapportRadar works
+                the supporters you already have and is piloting now. DonorSpotlight, coming soon,
+                brings new likely donors every month, and AskReady finds grants that fit you every
+                week. AI visibility and an AI policy course are there when you want them.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <ButtonLink href={BOOKING_URL} size="lg">
@@ -323,7 +332,7 @@ export default function HomePage() {
                   <SectionHeading
                     index="03"
                     eyebrow="How we help"
-                    title="Two donor tools first. Three add-ons when you're ready."
+                    title="Three ways to raise more first. Three add-ons when you're ready."
                     lede="Start where the money already is: the supporters who gave before. Add AI visibility, an AI policy or an audit when they'd help."
                     className="max-w-3xl"
                   />
@@ -511,7 +520,7 @@ export default function HomePage() {
 
           <Reveal delay={200}>
             <p className="mt-12 max-w-3xl text-[15px] leading-7 text-slate">
-              Not sure you fit? Fifteen minutes on the phone is enough to tell you honestly. If
+              Not sure you fit? A short call is enough to tell you honestly. If
               we&rsquo;re not the right help, we&rsquo;ll say so and point you somewhere useful.{" "}
               <a href={BOOKING_URL} target="_blank" rel="noopener" className="font-semibold text-navy underline decoration-gold underline-offset-4">
                 Book a call

@@ -6,10 +6,8 @@ import {
   AEO_TOOL_URL,
   AUDIENCE,
   BOOKING_URL,
-  BRAND_NAME,
   CONTACT_EMAIL,
   FREE_REPORT_URL,
-  HOME_COORDINATES,
   NAV_LINKS,
   SERVICE_AREA_LONG,
 } from "@/lib/config";
@@ -80,10 +78,7 @@ export function SiteFooter() {
       <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-3 px-5 py-5 text-xs text-white/60 sm:px-8">
           <p className="tabular-nums">
-            &copy; {new Date().getFullYear()} {BRAND_NAME}. Longmont, Colorado{" "}
-            <span className="text-white/35" aria-hidden>
-              · {HOME_COORDINATES}
-            </span>
+            &copy; {new Date().getFullYear()} Kind Logic Group LLC · 1500 N. Grant Street, #6019, Denver, CO 80203
           </p>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="hover:text-white hover:underline">

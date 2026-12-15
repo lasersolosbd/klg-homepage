@@ -62,7 +62,7 @@ export default function OpenGraphImage() {
             Spend the month asking donors, not researching them.
           </div>
           <div style={{ display: "flex", fontSize: 26, color: "rgba(255,255,255,0.72)", fontFamily: "Helvetica, Arial, sans-serif", maxWidth: 820 }}>
-            {`RapportRadar, AskReady, AI visibility and AI policy for ${AUDIENCE}.`}
+            {`RapportRadar, DonorSpotlight, AskReady, AI visibility and AI policy for ${AUDIENCE}.`}
           </div>
         </div>
         <div

@@ -27,6 +27,12 @@ export function ContactForm({ className = "" }: { className?: string }) {
     const form = e.currentTarget;
     const data = new FormData(form);
     const phone = String(data.get("phone") ?? "").trim();
+    if (String(data.get("fax_number") ?? "").trim()) {
+      // Spam trap filled: show success, send nothing.
+      setStatus("success");
+      form.reset();
+      return;
+    }
 
     if ((smsService || smsMarketing) && !phone) {
       setError("Add a phone number to receive text messages, or leave both boxes unchecked.");
@@ -71,7 +77,15 @@ export function ContactForm({ className = "" }: { className?: string }) {
   }
 
   return (
-    <form onSubmit={handleSubmit} className={className} noValidate>
+    <form onSubmit={handleSubmit} className={`relative ${className}`} noValidate>
+      {/* Spam trap: hidden from people and screen readers. Bots that fill every field get a
+          quiet success and nothing is sent. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label>
+          Fax number
+          <input type="text" name="fax_number" tabIndex={-1} autoComplete="off" defaultValue="" />
+        </label>
+      </div>
       <div className="grid gap-5 sm:grid-cols-2">
         <label className="block">
           <span className={labelCls}>Name</span>

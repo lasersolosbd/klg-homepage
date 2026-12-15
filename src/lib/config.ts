@@ -38,8 +38,8 @@ export const AEO_EXTRA_LOCATION_PRICE_PER_MONTH = "$49";
 // Freshness signal. Bump this whenever page copy changes; it feeds the visible "Last updated"
 // line, the article:modified_time meta tag and dateModified in JSON-LD (all three are what the
 // AEO readiness check reads).
-export const LAST_UPDATED = "2026-12-13";
-export const LAST_UPDATED_LABEL = "December 13, 2026";
+export const LAST_UPDATED = "2026-12-15";
+export const LAST_UPDATED_LABEL = "December 15, 2026";
 
 // Location and service area, written in plain text on the site (readiness check: location visible).
 export const HOME_CITY = "Longmont";

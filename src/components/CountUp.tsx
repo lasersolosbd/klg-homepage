@@ -23,7 +23,10 @@ export function CountUp({
   duration?: number;
   className?: string;
 }) {
-  const [display, setDisplay] = useState(0);
+  // Start at the final value so the server-rendered HTML (what crawlers, AI assistants and
+  // no-JS readers see) always carries the real number. The client resets to 0 only right
+  // before it animates.
+  const [display, setDisplay] = useState(value);
   const ref = useRef<HTMLSpanElement>(null);
   const started = useRef(false);
 
@@ -32,16 +35,14 @@ export function CountUp({
     if (!node) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      setDisplay(value);
-      return;
-    }
+    if (reduceMotion) return;
 
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting && !started.current) {
             started.current = true;
+            setDisplay(0);
             const start = performance.now();
             const tick = (now: number) => {
               const elapsed = now - start;

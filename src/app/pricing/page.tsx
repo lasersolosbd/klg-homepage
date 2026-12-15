@@ -44,8 +44,8 @@ const faq = [
     a: "Run the visibility check anyway. It's no obligation, costs nothing, and the fixes are yours to make. If you subscribe later, the price is the same.",
   },
   {
-    q: "What do RapportRadar and AskReady cost?",
-    a: "RapportRadar is in pilot, and pilot pricing is agreed with each organization in writing before any work starts. AskReady isn't for sale yet. Both will get a posted price once the pilot is done.",
+    q: "What do RapportRadar, DonorSpotlight and AskReady cost?",
+    a: "RapportRadar is in pilot, and pilot pricing is agreed with each organization in writing before any work starts. DonorSpotlight isn't for sale yet and will get a posted price once the pilot is done. AskReady, our weekly grant search, will be $199 a month, month to month.",
   },
 ] as const;
 
