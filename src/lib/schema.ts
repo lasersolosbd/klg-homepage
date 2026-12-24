@@ -10,7 +10,7 @@ import {
 } from "@/lib/config";
 
 // One Organization node, referenced by @id from every page's WebPage node so crawlers see a
-// single entity (not a Person) with a stable identifier.
+// single entity with a stable identifier. The founder is a nested Person, not a second top-level entity.
 export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
@@ -32,6 +32,16 @@ export function organizationSchema() {
     image: `${SITE_URL}/brand/klg-logo.png`,
     description: `Consulting firm that helps ${AUDIENCE} use AI well: AI-answer visibility, AI use policy, and (soon) AI assistants for staff.`,
     email: CONTACT_EMAIL,
+    // Repeats only facts that are visible on /about.
+    founder: {
+      "@type": "Person",
+      name: "Mark Solomon",
+      jobTitle: "Founder",
+      url: `${SITE_URL}/about#founder`,
+      description:
+        "Co-founder of Veterans Community Project, a nonprofit serving Veterans in seven cities across six states. Military Veteran still serving in the Navy, licensed real estate agent for more than twenty years.",
+      award: "National Association of REALTORS Good Neighbor Award (2019)",
+    },
     address: {
       "@type": "PostalAddress",
       addressLocality: HOME_CITY,

@@ -318,6 +318,37 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* ── Three things you can do today: moved up so the first useful step comes early ──── */}
+      <section id="today" className="scroll-mt-24 pt-20 lg:pt-28">
+        <Container>
+          <TickRule className="text-navy/40" />
+          <div className="grid gap-12 pt-14 lg:grid-cols-12 lg:gap-8 lg:pt-20">
+            <Reveal className="lg:col-span-5">
+              <SectionHeading
+                index="03"
+                eyebrow="Three things you can do today"
+                title="Before you spend a dime with anyone, try these."
+                lede="Each one takes less time than your next staff meeting. If the answers make you a little uneasy, that is the point, and we can help with the rest."
+              />
+            </Reveal>
+            <Reveal delay={120} className="lg:col-span-6 lg:col-start-7">
+              <ol className="border-t border-navy/25 pt-8">
+                {today.map((t, i) => (
+                  <li key={t.step} className="relative grid grid-cols-[44px_1fr] gap-5 pb-9 last:pb-0">
+                    {i < today.length - 1 && <span className="absolute bottom-0 left-[17px] top-9 w-px bg-navy/20" aria-hidden />}
+                    <Pivot size={36} tone={i === 2 ? "gold" : "navy"}>{i + 1}</Pivot>
+                    <div className="pt-1">
+                      <h3 className="font-sans text-lg font-semibold text-navy">{t.step}</h3>
+                      <p className="mt-1 text-[15px] leading-7 text-ink">{t.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </Reveal>
+          </div>
+        </Container>
+      </section>
+
       {/* ── Service ladder: a plan drawn on a sheet, stages stepped down a rail ───────────── */}
       <section id="how-we-help" className="scroll-mt-24 pb-8 pt-24 lg:pt-32">
         <Container>
@@ -330,7 +361,7 @@ export default function HomePage() {
                 {/* Title block, as on a drawing. */}
                 <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
                   <SectionHeading
-                    index="03"
+                    index="04"
                     eyebrow="How we help"
                     title="Three ways to raise more first. Three add-ons when you're ready."
                     lede="Start where the money already is: the supporters who gave before. Add AI visibility, an AI policy or an audit when they'd help."
@@ -439,7 +470,7 @@ export default function HomePage() {
               <Reveal className="lg:col-span-6">
                 <SectionHeading
                   tone="light"
-                  index="04"
+                  index="05"
                   eyebrow="Why Kind Logic Group"
                   title="You don't need another deck."
                   lede={
@@ -502,7 +533,7 @@ export default function HomePage() {
         <Container>
           <Reveal>
             <SectionHeading
-              index="05"
+              index="06"
               eyebrow="Who we serve"
               title="Nonprofits in the in-between."
               lede="Big enough to have a donor list worth working. Not so large you already have a research team and a technology department of your own. In between is where a small firm can change the most with the least."
@@ -538,34 +569,18 @@ export default function HomePage() {
           <div className="grid gap-14 pt-14 lg:grid-cols-12 lg:gap-8 lg:pt-20">
             <Reveal className="lg:col-span-5">
               <SectionHeading
-                index="06"
+                index="07"
                 eyebrow="Why now"
                 title="The cost of waiting is quiet."
                 lede="Nothing breaks. No error message. A lapsed donor just stays lapsed, and a new one gives somewhere else. Meanwhile funders have started asking about AI governance in the application itself."
               />
-              <blockquote className="mt-10 border-l-2 border-coral pl-5">
+            </Reveal>
+            <Reveal delay={120} className="lg:col-span-6 lg:col-start-7 lg:pt-16">
+              <blockquote className="border-l-2 border-coral pl-5">
                 <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-coral-text">Already in the fine print</p>
                 <p className="mt-3 text-[15px] leading-7 text-ink">{STATS.gatesRequirement.claim}</p>
                 <Cite source={STATS.gatesRequirement.source} url={STATS.gatesRequirement.url} />
               </blockquote>
-            </Reveal>
-
-            <Reveal delay={120} className="lg:col-span-6 lg:col-start-7">
-              <p className="flex items-center gap-2 border-t border-navy/25 pt-5 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-text">
-                <Crosshair size={12} /> Three things you can do today
-              </p>
-              <ol className="mt-8">
-                {today.map((t, i) => (
-                  <li key={t.step} className="relative grid grid-cols-[44px_1fr] gap-5 pb-9 last:pb-0">
-                    {i < today.length - 1 && <span className="absolute bottom-0 left-[17px] top-9 w-px bg-navy/20" aria-hidden />}
-                    <Pivot size={36} tone={i === 2 ? "gold" : "navy"}>{i + 1}</Pivot>
-                    <div className="pt-1">
-                      <h3 className="font-sans text-lg font-semibold text-navy">{t.step}</h3>
-                      <p className="mt-1 text-[15px] leading-7 text-ink">{t.body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
               <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
                 <ButtonLink href={BOOKING_URL}>Ask about the pilot</ButtonLink>
                 <ButtonLink href="/services" variant="ghost">
@@ -573,6 +588,7 @@ export default function HomePage() {
                 </ButtonLink>
               </div>
             </Reveal>
+
           </div>
         </Container>
       </section>
@@ -582,7 +598,7 @@ export default function HomePage() {
         <ArcSweep className="pointer-events-none absolute -bottom-16 -right-16 h-[120%] w-auto max-w-none text-navy" strokeOpacity={0.14} />
         <Container className="relative py-20 lg:py-28">
           <Reveal>
-            <SheetLabel index="07">Start small, start today</SheetLabel>
+            <SheetLabel index="08">Start small, start today</SheetLabel>
             <h2 className="mt-8 max-w-[16ch] text-[40px] font-semibold leading-[1.02] sm:text-[52px] lg:text-[68px]">
               Start with the donors who <em className="italic text-gold-deep">already</em> said yes.
             </h2>
@@ -608,7 +624,7 @@ export default function HomePage() {
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-8">
             <Reveal className="lg:col-span-4">
               <SectionHeading
-                index="08"
+                index="09"
                 eyebrow="Or skip the call"
                 title="Write to us directly."
                 lede="Name, email, what's on your mind. We reply by email within one business day, or by text if you'd rather hear it there."
