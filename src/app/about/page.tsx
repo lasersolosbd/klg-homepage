@@ -104,27 +104,42 @@ export default function AboutPage() {
               <SectionHeading index="A-02" eyebrow="Where this comes from" title="A plan is only as good as the crew running it at 2 a.m." />
             </Reveal>
             <Reveal delay={120} className="lg:col-span-7 lg:col-start-6">
-              <div className="space-y-6 text-[17px] leading-8 text-ink">
+              <div id="founder" className="scroll-mt-24 space-y-6 text-[17px] leading-8 text-ink">
                 <p>
-                  Mark Solomon, the founder, has served more than twenty years in the Navy and is
-                  still on active duty. Most of what transfers from that to nonprofit work is not
-                  dramatic. Checklists beat heroics.
-                  Instructions only count if the newest person can follow them without you in the
-                  room. And the plan on paper matters much less than whether anyone is actually
-                  running it.
+                  Mark Solomon, the founder, has sat on your side of the table. In 2016 he and a group
+                  of fellow Veterans started{" "}
+                  <a href="https://vcp.org/about-vcp/" target="_blank" rel="noopener" className="font-semibold text-navy underline decoration-gold underline-offset-4">
+                    Veterans Community Project
+                  </a>{" "}
+                  in Kansas City to get homeless Veterans off the street and into homes of their own.
+                  Today VCP serves Veterans in seven cities across six states. Mark helped raise more
+                  than $1.5 million along the way, and the National Association of REALTORS&reg; named
+                  him a{" "}
+                  <a href="https://kcrar.com/mark-solomon-selected-as-national-good-neighbor-award-winner" target="_blank" rel="noopener" className="font-semibold text-navy underline decoration-gold underline-offset-4">
+                    2019 national Good Neighbor Award winner
+                  </a>{" "}
+                  for that work. So when we talk about donor lists, grant deadlines and a board that
+                  wants answers, it isn&rsquo;t theory. He has sat in those meetings. A few of them
+                  could have been an email.
                 </p>
                 <p>
-                  He also co-founded Veterans Community Project, a nonprofit serving veterans
-                  that started in Kansas City in 2016 and now works in seven cities across six
-                  states. That is where the donor-dollar rule became personal. Overhead in a
-                  nonprofit is never abstract. Every dollar that goes to a process that could have
-                  been simpler is a dollar that did not reach the person the organization exists
-                  for.
+                  He has also served more than twenty years in the U.S. military, including a combat
+                  deployment to Iraq, and is still on active duty in the Navy. Most of what transfers
+                  from that to nonprofit work is not dramatic. Checklists beat heroics. Instructions
+                  only count if the newest person can follow them without you in the room.
                 </p>
                 <p>
-                  Kind Logic Group is the combination of those two things: military habits of
-                  clear, runnable instruction, applied to the one technology that is arriving in
-                  nonprofits faster than anyone can write the rules for it.
+                  Add more than twenty years as a licensed real estate agent, which is mostly the art
+                  of asking people for a big decision kindly. Development directors will recognize the
+                  skill. Through his small-business practice, Solo Business Dude, he also builds the AI
+                  automation and AI phone agents he now brings to nonprofits.
+                </p>
+                <h3 className="pt-4 text-[26px] font-semibold leading-tight text-navy">Why Kind Logic Group exists</h3>
+                <p>
+                  Across the nonprofit world, Mark kept seeing the same two things at once. Staff were
+                  quietly using AI to get through the day, sometimes with donor information in tools
+                  nobody had approved. And donors had started asking AI which charities to support,
+                  while the answers often named someone else.
                 </p>
               </div>
               {/* Three measurements in a row, annotated, not boxed. */}
@@ -142,8 +157,38 @@ export default function AboutPage() {
               </ul>
               <Cite source={STATS.aiUse.source} url={STATS.aiUse.url} />
               <Cite source={STATS.riskPlan.source} url={STATS.riskPlan.url} />
-              <p className="mt-6 text-[17px] leading-8 text-ink">
-                We would like to close that gap one organization at a time, in plain English.
+              <div className="mt-6 space-y-6 text-[17px] leading-8 text-ink">
+                <p>
+                  The big AI companies are now building real tools for nonprofits. That&rsquo;s good
+                  news. But somebody still has to set them up, write the rules, train the staff and
+                  make sure donors can actually find you. Every dollar that goes to a process that
+                  could have been simpler is a dollar that did not reach the person the organization
+                  exists for. We would like to close that gap one organization at a time, in plain
+                  English.
+                </p>
+                <h3 className="pt-4 text-[26px] font-semibold leading-tight text-navy">Why you can trust us with this</h3>
+                <ul className="space-y-4">
+                  <li>
+                    <strong className="text-navy">We try it at Mark&rsquo;s own nonprofit first.</strong>{" "}
+                    Before KLG offers a tool to anyone, it runs at Veterans Community Project, with real
+                    donors and a real board paying attention. If it isn&rsquo;t good enough for them, you
+                    never see it.
+                  </li>
+                  <li>
+                    <strong className="text-navy">Your donor list is not our product.</strong> We never sell
+                    your data. Contact lists for our donor tools are deleted within 24 hours of
+                    processing, unless you choose to keep the results for 30, 45 or 60 days.
+                  </li>
+                  <li>
+                    <strong className="text-navy">We built this for people like us.</strong> A nonprofit
+                    co-founder who still serves wrote the playbook, so it is built to be run by a busy
+                    staff, not admired by a tech team.
+                  </li>
+                </ul>
+              </div>
+              <p className="mt-6 text-xs leading-5 text-slate">
+                Mention of military service does not mean the Department of the Navy or the
+                Department of Defense endorses Kind Logic Group.
               </p>
             </Reveal>
           </div>

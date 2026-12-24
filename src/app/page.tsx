@@ -318,6 +318,35 @@ export default function HomePage() {
         </Container>
       </section>
 
+      {/* ── Three things you can do today: moved up to sit right after What changed ──────── */}
+      <section id="today" className="scroll-mt-24 pt-20 lg:pt-28">
+        <Container>
+            <Reveal className="max-w-3xl">
+              <p className="flex items-center gap-2 border-t border-navy/25 pt-5 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-text">
+                <Crosshair size={12} /> Three things you can do today
+              </p>
+              <ol className="mt-8">
+                {today.map((t, i) => (
+                  <li key={t.step} className="relative grid grid-cols-[44px_1fr] gap-5 pb-9 last:pb-0">
+                    {i < today.length - 1 && <span className="absolute bottom-0 left-[17px] top-9 w-px bg-navy/20" aria-hidden />}
+                    <Pivot size={36} tone={i === 2 ? "gold" : "navy"}>{i + 1}</Pivot>
+                    <div className="pt-1">
+                      <h3 className="font-sans text-lg font-semibold text-navy">{t.step}</h3>
+                      <p className="mt-1 text-[15px] leading-7 text-ink">{t.body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <ButtonLink href={BOOKING_URL}>Ask about the pilot</ButtonLink>
+                <ButtonLink href="/services" variant="ghost">
+                  Or read how it works first
+                </ButtonLink>
+              </div>
+            </Reveal>
+        </Container>
+      </section>
+
       {/* ── Service ladder: a plan drawn on a sheet, stages stepped down a rail ───────────── */}
       <section id="how-we-help" className="scroll-mt-24 pb-8 pt-24 lg:pt-32">
         <Container>
@@ -550,29 +579,6 @@ export default function HomePage() {
               </blockquote>
             </Reveal>
 
-            <Reveal delay={120} className="lg:col-span-6 lg:col-start-7">
-              <p className="flex items-center gap-2 border-t border-navy/25 pt-5 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-text">
-                <Crosshair size={12} /> Three things you can do today
-              </p>
-              <ol className="mt-8">
-                {today.map((t, i) => (
-                  <li key={t.step} className="relative grid grid-cols-[44px_1fr] gap-5 pb-9 last:pb-0">
-                    {i < today.length - 1 && <span className="absolute bottom-0 left-[17px] top-9 w-px bg-navy/20" aria-hidden />}
-                    <Pivot size={36} tone={i === 2 ? "gold" : "navy"}>{i + 1}</Pivot>
-                    <div className="pt-1">
-                      <h3 className="font-sans text-lg font-semibold text-navy">{t.step}</h3>
-                      <p className="mt-1 text-[15px] leading-7 text-ink">{t.body}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-              <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <ButtonLink href={BOOKING_URL}>Ask about the pilot</ButtonLink>
-                <ButtonLink href="/services" variant="ghost">
-                  Or read how it works first
-                </ButtonLink>
-              </div>
-            </Reveal>
           </div>
         </Container>
       </section>
