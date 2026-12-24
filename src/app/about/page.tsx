@@ -172,7 +172,8 @@ export default function AboutPage() {
                     <strong className="text-navy">We try it at Mark&rsquo;s own nonprofit first.</strong>{" "}
                     Before KLG offers a tool to anyone, it runs at Veterans Community Project, with real
                     donors and a real board paying attention. If it isn&rsquo;t good enough for them, you
-                    never see it.
+                    never see it. VCP tests each tool on its own donors only. It never gets access to
+                    yours, or to any other nonprofit&rsquo;s.
                   </li>
                   <li>
                     <strong className="text-navy">Your donor list stays yours.</strong> No one, not VCP, not
