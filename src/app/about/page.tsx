@@ -46,7 +46,7 @@ const checks = [
 
 const principles = [
   {
-    t: "We try it on our own nonprofit first.",
+    t: "We try it at Mark's own nonprofit first.",
     b: "Before KLG offers a tool to anyone, it runs at Veterans Community Project, with real donors and a real board paying attention. If it isn't good enough for them, you never see it.",
   },
   {
