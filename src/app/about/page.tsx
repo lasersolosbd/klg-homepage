@@ -175,9 +175,16 @@ export default function AboutPage() {
                     never see it.
                   </li>
                   <li>
-                    <strong className="text-navy">Your donor list is not our product.</strong> We never sell
-                    your data. Contact lists for our donor tools are deleted within 24 hours of
-                    processing, unless you choose to keep the results for 30, 45 or 60 days.
+                    <strong className="text-navy">Your donor list stays yours.</strong> No one, not VCP, not
+                    our staff, not even Mark, will ever look at your donor information without your
+                    express permission. Software matches and summarizes it so people don&rsquo;t have
+                    to, and the companies that run that software, listed in our{" "}
+                    <a href="/privacy" className="font-semibold text-navy underline decoration-gold underline-offset-4">
+                      privacy policy
+                    </a>
+                    , handle it only to do that job. We never sell it. Contact lists are deleted
+                    within 24 hours of processing, unless you choose to keep the results for 30, 45 or
+                    60 days.
                   </li>
                   <li>
                     <strong className="text-navy">We built this for people like us.</strong> A nonprofit
