@@ -77,7 +77,7 @@ override. Nothing here is precious; every item says where to change it.
     KLG-branded event type** (e.g. "Kind Logic Group intro call," video, with a couple of
     intake questions) and setting `NEXT_PUBLIC_BOOKING_URL`. The site says "30-minute call"
     in several places; if the event length changes, search for "30-minute."
-16. **Contact email:** `hello@kindlogicgroup.com`, the same address the AEO tool site uses.
+16. **Contact email:** `info@kindlogicgroup.com` (Mark, Dec 21: hello@ was never a real inbox), the same address the AEO tool site uses.
     Not verified as a live inbox. Override with `NEXT_PUBLIC_CONTACT_EMAIL`.
 17. **AI assistants "early list" is a mailto link** with a pre-filled subject. No form, no
     backend, per the brief. Swap for a form URL when one exists.

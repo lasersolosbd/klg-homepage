@@ -19,7 +19,7 @@ export const BOOKING_URL =
   process.env.NEXT_PUBLIC_BOOKING_URL ?? "https://calendly.com/markbsolomon/30min";
 
 // Public contact address. Same inbox the AEO tool site uses; override before go-live if needed.
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@kindlogicgroup.com";
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "info@kindlogicgroup.com";
 
 // The "KLG Homepage Contact Form" n8n webhook, which upserts the contact in GHL with SMS-consent
 // tags. The browser no longer calls it: ContactForm posts to /api/contact, which reads the

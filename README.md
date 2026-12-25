@@ -36,7 +36,7 @@ npm run lint
 | `NEXT_PUBLIC_SITE_URL` | `https://klg-homepage.vercel.app` | Canonical origin for metadata, sitemap, robots and JSON-LD. Set to the real domain before go-live. |
 | `NEXT_PUBLIC_AEO_TOOL_URL` | `https://aeo-report-site.vercel.app` | The AEO tool site; the free-report CTA points at `<url>/#get-report`. |
 | `NEXT_PUBLIC_BOOKING_URL` | Mark's Calendly 30-minute link | "Book a call" destination. |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | `hello@kindlogicgroup.com` | Contact address shown on the site. |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | `info@kindlogicgroup.com` | Contact address shown on the site. |
 
 ## Keeping the freshness signal honest
 
