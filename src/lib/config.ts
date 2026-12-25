@@ -21,9 +21,10 @@ export const BOOKING_URL =
 // Public contact address. Same inbox the AEO tool site uses; override before go-live if needed.
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "hello@kindlogicgroup.com";
 
-// Where the contact form (homepage + /contact) submits to: the "KLG Homepage Contact Form" n8n
-// workflow, which upserts the contact in GHL with SMS-consent tags. Override with
-// NEXT_PUBLIC_CONTACT_FORM_URL if the n8n instance or webhook path ever changes.
+// The "KLG Homepage Contact Form" n8n webhook, which upserts the contact in GHL with SMS-consent
+// tags. The browser no longer calls it: ContactForm posts to /api/contact, which reads the
+// server-only N8N_CONTACT_FORM_URL (falling back to NEXT_PUBLIC_CONTACT_FORM_URL, then this
+// default). Kept here only as the documented default.
 export const CONTACT_FORM_URL =
   process.env.NEXT_PUBLIC_CONTACT_FORM_URL ??
   "https://solobusinessdude.app.n8n.cloud/webhook/klg-contact-form";

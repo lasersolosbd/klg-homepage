@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { CONTACT_FORM_URL } from "@/lib/config";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -12,8 +11,9 @@ const labelCls = "text-[13px] font-semibold text-navy";
 
 // The main-page and /contact contact form. Two independent A2P-compliant SMS consent checkboxes
 // (service vs. marketing), phone optional unless a box is checked, disclaimers linking to the
-// real /privacy and /terms pages. Submits to the "KLG Homepage Contact Form" n8n workflow, which
-// upserts the contact in GHL and tags it by which box (if any) was checked.
+// real /privacy and /terms pages. Submits to /api/contact, which checks for bots and forwards the
+// same JSON to the "KLG Homepage Contact Form" n8n workflow, which upserts the contact in GHL and
+// tags it by which box (if any) was checked.
 export function ContactForm({ className = "" }: { className?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -41,7 +41,7 @@ export function ContactForm({ className = "" }: { className?: string }) {
 
     setStatus("submitting");
     try {
-      const res = await fetch(CONTACT_FORM_URL, {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
