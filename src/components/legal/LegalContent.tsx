@@ -1,12 +1,12 @@
 // Shared legal text for every Kind Logic Group site (report site and homepage).
 // Keep this file identical in both repos so the Terms and Privacy Policy never drift apart.
-// Last reviewed: December 15, 2026.
+// Last reviewed: December 26, 2026.
 
 export const LEGAL_COMPANY = "Kind Logic Group LLC";
 export const LEGAL_BRAND = "Kind Logic Group";
 export const LEGAL_EMAIL = "info@kindlogicgroup.com";
 export const LEGAL_ADDRESS = "1500 N. Grant Street, #6019, Denver, CO 80203";
-export const LEGAL_UPDATED_LABEL = "December 25, 2026";
+export const LEGAL_UPDATED_LABEL = "December 26, 2026";
 
 const email = <a href={`mailto:${LEGAL_EMAIL}`}>{LEGAL_EMAIL}</a>;
 
