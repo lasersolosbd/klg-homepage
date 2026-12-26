@@ -125,9 +125,9 @@ export function ContactForm({ className = "" }: { className?: string }) {
             className="mt-0.5 h-4.5 w-4.5 shrink-0 accent-navy"
           />
           <span>
-            I agree to receive text messages from Kind Logic Group about my request, such as
-            scheduling a call, at the mobile number above. Message frequency varies. Message and
-            data rates may apply. Reply STOP to cancel, HELP for help.
+            I consent to receive non-marketing text messages from Kind Logic Group about my
+            request, such as scheduling a call. Message frequency may vary, message &amp; data
+            rates may apply. Text HELP for assistance, reply STOP to opt out.
           </span>
         </label>
         <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-relaxed text-slate">
@@ -138,13 +138,14 @@ export function ContactForm({ className = "" }: { className?: string }) {
             className="mt-0.5 h-4.5 w-4.5 shrink-0 accent-navy"
           />
           <span>
-            I agree to receive occasional promotional text messages from Kind Logic Group about AI
-            consulting services for nonprofits at the mobile number above. Message frequency
-            varies. Message and data rates may apply. Reply STOP to cancel, HELP for help.
+            I consent to receive marketing text messages, about special offers, discounts, and
+            service updates, from Kind Logic Group at the phone number provided. Message frequency
+            may vary. Message &amp; data rates may apply. Text HELP for assistance, reply STOP to
+            opt out.
           </span>
         </label>
         <p className="text-[12px] leading-relaxed text-slate">
-          Consent is not a condition of working with us. See our{" "}
+          Consent is not a condition of purchase or of working with us. See our{" "}
           <Link href="/privacy" className="font-semibold text-navy underline decoration-gold underline-offset-4">
             Privacy Policy
           </Link>{" "}

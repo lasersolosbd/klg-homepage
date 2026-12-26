@@ -6,7 +6,7 @@ export const LEGAL_COMPANY = "Kind Logic Group LLC";
 export const LEGAL_BRAND = "Kind Logic Group";
 export const LEGAL_EMAIL = "info@kindlogicgroup.com";
 export const LEGAL_ADDRESS = "1500 N. Grant Street, #6019, Denver, CO 80203";
-export const LEGAL_UPDATED_LABEL = "December 15, 2026";
+export const LEGAL_UPDATED_LABEL = "December 25, 2026";
 
 const email = <a href={`mailto:${LEGAL_EMAIL}`}>{LEGAL_EMAIL}</a>;
 
@@ -66,7 +66,7 @@ export function TermsContent() {
         <li>
           <strong>Automatic renewal:</strong> monthly services renew automatically every month, on
           the same day of the month as your first payment, and we charge the payment method you
-          gave us until you cancel. There are no setup fees.
+          gave us until you cancel. If a service has a one-time setup fee, it is shown before you pay.
         </li>
         <li>
           <strong>Price changes:</strong> we will email you at least 30 days before a new price
@@ -155,7 +155,8 @@ export function TermsContent() {
         <li>
           <strong>Program:</strong> {LEGAL_BRAND} sends text messages only to people who check a
           consent box on one of our forms. Service messages cover your report, account, payments
-          and requests you made, such as a report-ready notice or a link to view your report.
+          and requests you made, such as a report-ready notice, a link to view your report,
+          scheduling and reminders for a call with us, and replies after you call or write to us.
           Marketing messages, which have their own separate box, are occasional offers and updates
           about our services for nonprofits.
         </li>
@@ -290,9 +291,19 @@ export function PrivacyContent() {
         purchase. Message frequency varies. Message and data rates may apply. Reply STOP at any
         time to opt out, or HELP for help.
       </p>
+      <p>If you agree to service texts, we may send you:</p>
+      <ul>
+        <li>Scheduling and reminders for a call with us</li>
+        <li>Updates on your report, account and payments, such as a report-ready notice</li>
+        <li>Replies to your questions, including after you call or write to us</li>
+      </ul>
       <p>
-        No mobile information will be shared with third parties or affiliates for marketing or
-        promotional purposes. Information sharing with subcontractors in support services, such as
+        If you also check the separate marketing box, we may send occasional offers and updates
+        about our services for nonprofits.
+      </p>
+      <p>
+        No mobile information will be shared, sold or conveyed to third parties or affiliates for
+        marketing or promotional purposes. Information sharing with subcontractors in support services, such as
         customer service and message delivery, is permitted. All other categories above exclude
         text messaging originator opt-in data and consent; this information will not be shared
         with any third parties.
