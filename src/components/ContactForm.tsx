@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
 type Status = "idle" | "submitting" | "success" | "error";
@@ -127,7 +126,16 @@ export function ContactForm({ className = "" }: { className?: string }) {
           <span>
             I consent to receive non-marketing text messages from Kind Logic Group about my
             request, such as scheduling a call. Message frequency may vary, message &amp; data
-            rates may apply. Text HELP for assistance, reply STOP to opt out.
+            rates may apply. Text HELP for assistance, reply STOP to opt out.{" "}
+            Consent is not a condition of purchase. See our{" "}
+            <a href="/terms" target="_blank" rel="noopener" className="font-semibold text-navy underline decoration-gold underline-offset-4">
+              Terms
+            </a>{" "}
+            and{" "}
+            <a href="/privacy" target="_blank" rel="noopener" className="font-semibold text-navy underline decoration-gold underline-offset-4">
+              Privacy Policy
+            </a>
+            .
           </span>
         </label>
         <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-relaxed text-slate">
@@ -141,20 +149,21 @@ export function ContactForm({ className = "" }: { className?: string }) {
             I consent to receive marketing text messages, about special offers, discounts, and
             service updates, from Kind Logic Group at the phone number provided. Message frequency
             may vary. Message &amp; data rates may apply. Text HELP for assistance, reply STOP to
-            opt out.
+            opt out.{" "}
+            Consent is not a condition of purchase. See our{" "}
+            <a href="/terms" target="_blank" rel="noopener" className="font-semibold text-navy underline decoration-gold underline-offset-4">
+              Terms
+            </a>{" "}
+            and{" "}
+            <a href="/privacy" target="_blank" rel="noopener" className="font-semibold text-navy underline decoration-gold underline-offset-4">
+              Privacy Policy
+            </a>
+            .
           </span>
         </label>
         <p className="text-[12px] leading-relaxed text-slate">
-          Consent is not a condition of purchase or of working with us. See our{" "}
-          <Link href="/privacy" className="font-semibold text-navy underline decoration-gold underline-offset-4">
-            Privacy Policy
-          </Link>{" "}
-          and{" "}
-          <Link href="/terms" className="font-semibold text-navy underline decoration-gold underline-offset-4">
-            Terms &amp; Conditions
-          </Link>
-          . No mobile information is shared with third parties for marketing or promotional
-          purposes.
+          Consent is not a condition of purchase or of working with us. No mobile information is
+          shared with third parties for marketing or promotional purposes.
         </p>
       </fieldset>
 
