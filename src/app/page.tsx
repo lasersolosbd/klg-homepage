@@ -80,6 +80,42 @@ const ladder = [
   },
 ] as const;
 
+// The collection: each offer as a numbered piece with a one-line origin and three exact facts.
+// Facts and prices mirror the ladder above; change both together.
+const origins = [
+  "Made for the development director with three jobs and one database.",
+  "For the month after the lapsed list is done.",
+  "Because grant hunting should not eat every Friday.",
+  "Your donors already ask AI about you. This shows what it says back.",
+  "For the board that wants a yes it can defend.",
+  "Do you even need this? We find out first.",
+];
+const statuses = [
+  "Piloting now · pricing set with each organization",
+  "Coming soon · opens after the RapportRadar pilot",
+  "Coming soon · $199 a month, month to month",
+  `Add-on · ${AEO_PRICE_PER_MONTH} a month for your first location, ${AEO_EXTRA_LOCATION_PRICE_PER_MONTH} for each one after`,
+  "Add-on · priced per organization",
+  "Add-on · scoped after a short audit",
+];
+const facts = [
+  ["Starts with lapsed donors, the people who already said yes once.", "Ready-to-send texts, emails and a call script for every name.", "Deep Dossier, a deeper briefing on one major-gift prospect, is part of the pilot."],
+  ["Your next 25 likely donors, ranked, every month.", "One list for each location.", "The first message to each person is already written."],
+  ["A short list of grants that fit your work, every week.", "A one-page summary of why each one fits.", "Notes on anything to watch for before you apply."],
+  [`${AI_ENGINES.length} AI tools asked your donors’ questions every two weeks.`, "A plain-English report each month, including who they named instead of you.", "A short list of fixes, in order."],
+  ["Your executive team and board write your own AI use policy, step by step.", "It covers what data can go where, who approves which tools and what donors are told.", "You finish with a policy the board voted on, not a downloaded template."],
+  ["Starts with a short audit of how your organization runs.", "A plain-English map of where AI helps and where it is not worth the risk.", "Scoped with you, in writing, before any work starts."],
+];
+const collection = ladder.map((item, i) => ({
+  no: item.step,
+  name: item.name,
+  origin: origins[i],
+  status: statuses[i],
+  facts: facts[i],
+  cta: item.cta.label,
+  href: item.cta.href,
+}));
+
 // Stair-step indents for the plan rail, one static class per stage so Tailwind can see them.
 const indent = ["lg:pl-0", "lg:pl-10", "lg:pl-20", "lg:pl-30", "lg:pl-40", "lg:pl-50"] as const;
 
@@ -160,90 +196,35 @@ export default function HomePage() {
         })}
       />
 
-      {/* ── Hero: full-bleed navy sheet, headline as the graphic, stat as an annotated figure ── */}
-      <section className="relative bg-navy text-white">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-          <div className="blueprint-grid-light grid-fade absolute inset-0" />
-          <div className="absolute inset-y-0 right-0 w-2/3 bg-[radial-gradient(ellipse_at_100%_100%,rgba(212,154,61,0.16),transparent_60%)]" />
-          {/* Traced on like a pen drawing the protractor, not faded in whole — the one place on
-              the page where the compass motif gets to be the animation, not just the texture. */}
-          <ArcSweep className="reveal-draw absolute -bottom-10 -right-10 h-[115%] w-auto max-w-none text-gold" strokeOpacity={0.32} />
+      {/* ── Hero: four quiet elements on linen (name in the header, one arc, one sentence, one link) ── */}
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute -bottom-16 -right-12 h-[420px] w-[420px] opacity-50 sm:h-[620px] sm:w-[620px] sm:opacity-100 lg:h-[760px] lg:w-[760px]" aria-hidden>
+          <svg viewBox="0 0 800 800" className="h-full w-full" fill="none">
+            <path d="M120 760A640 640 0 0 1 760 120" stroke="#a89f8a" strokeWidth="1.5" />
+            <path d="M210 760A550 550 0 0 1 760 210" stroke="#a89f8a" strokeWidth="1" strokeDasharray="4 8" />
+            <path d="M120.0 760.0L154.0 760.0M120.9 726.5L136.9 727.3M123.5 693.1L139.4 694.8M127.9 659.9L143.7 662.4M134.0 626.9L149.6 630.3M141.8 594.4L174.6 603.2M151.3 562.2L166.5 567.2M162.5 530.6L177.4 536.4M175.3 499.7L189.9 506.2M189.8 469.4L204.0 476.7M205.7 440.0L235.2 457.0M223.3 411.4L236.7 420.1M242.2 383.8L255.2 393.2M262.6 357.2L275.1 367.3M284.4 331.8L296.3 342.5M307.5 307.5L331.5 331.5M331.8 284.4L342.5 296.3M357.2 262.6L367.3 275.1M411.4 223.3L420.1 236.7M440.0 205.7L457.0 235.2M469.4 189.8L476.7 204.0M499.7 175.3L506.2 189.9M530.6 162.5L536.4 177.4M562.2 151.3L567.2 166.5M594.4 141.8L603.2 174.6M626.9 134.0L630.3 149.6M659.9 127.9L662.4 143.7M693.1 123.5L694.8 139.4M726.5 120.9L727.3 136.9M760.0 120.0L760.0 154.0" stroke="#a89f8a" strokeWidth="1.5" />
+            <path d="M383.8 242.2L419.1 290.8" stroke="#a63a24" strokeWidth="3" />
+          </svg>
         </div>
-
-        <Container className="relative pb-24 pt-14 sm:pt-20 lg:pb-32 lg:pt-24">
+        <Container className="relative flex min-h-[560px] flex-col items-start justify-center gap-8 py-24 sm:min-h-[680px] lg:py-32">
           <Reveal>
-            <SheetLabel index="01" tone="light">
-              For nonprofit development teams
-            </SheetLabel>
+            <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-slate">Donor and grant tools for nonprofits</p>
           </Reveal>
-
-          {/* The one headline on the site that gets the sheet-wipe treatment — reserved for the
-              actual first-impression moment, not applied uniformly everywhere. */}
-          <Reveal delay={80} variant="reveal-wipe">
-            <h1 className="mt-10 max-w-[13.5ch] text-[clamp(2.9rem,7.6vw,6.6rem)] font-semibold leading-[0.98] text-white">
-              Spend the month <em className="italic text-gold">asking</em> donors, not researching them.
+          <Reveal delay={80}>
+            <h1 className="max-w-[11.5ch] text-[clamp(3rem,8.4vw,6.75rem)] leading-[0.98] text-navy">
+              Spend the month <em className="italic">asking</em> donor<span style={{ letterSpacing: "-0.03em" }}>s</span>, not researching them.
             </h1>
           </Reveal>
-
-          <div className="mt-12 grid items-center gap-14 lg:mt-16 lg:grid-cols-12 lg:gap-8">
-            <Reveal delay={160} className="lg:col-span-6">
-              <p className="max-w-xl text-lg leading-8 text-white/75 sm:text-xl sm:leading-9">
-                Kind Logic Group builds donor and grant tools for nonprofits. RapportRadar works
-                the supporters you already have and is piloting now. DonorSpotlight, coming soon,
-                brings new likely donors every month, and AskReady finds grants that fit you every
-                week. AI visibility and an AI policy course are there when you want them.
-              </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <ButtonLink href={BOOKING_URL} size="lg">
-                  Ask about the pilot
-                </ButtonLink>
-                <ButtonLink href={FREE_REPORT_URL} variant="outline-light" size="lg">
-                  Check your AI visibility
-                </ButtonLink>
-              </div>
-              <p className="mt-4 text-sm text-white/55">
-                The visibility check is no obligation, and you can read it without talking to
-                anyone first.
-              </p>
-            </Reveal>
-
-            {/* A sample RapportRadar profile card. The supporter is made up, and says so. */}
-            <Reveal delay={240} className="lg:col-span-6">
-              <SampleProfile />
-            </Reveal>
-          </div>
-
-          {/* Ruler strip: straddles the hero/next-section boundary. */}
-          <div className="absolute inset-x-5 bottom-0 z-10 translate-y-1/2 sm:inset-x-8">
-            <Reveal delay={320}>
-              <div className="border border-vellum bg-white text-navy shadow-sheet">
-                <TickRule className="text-navy/30" />
-                {/* Each chip steps in on its own short beat instead of the whole strip fading in
-                    as one block — cheap, fast (40ms apart), the kind of motion you feel more
-                    than see. */}
-                <ul
-                  className="reveal-stagger flex flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 text-[14px] font-semibold"
-                  aria-label="What RapportRadar gives you"
-                >
-                  <li className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-text">
-                    <Crosshair size={12} /> For every name
-                  </li>
-                  {["Best way to reach them", "Ready-to-send texts", "Ready-to-send emails", "A call script"].map((e) => (
-                    <li key={e} className="flex items-center gap-2">
-                      <span className="h-1.5 w-1.5 rounded-full bg-navy" aria-hidden />
-                      {e}
-                    </li>
-                  ))}
-                  <li className="text-xs font-medium text-slate sm:ml-auto">your team decides what goes out</li>
-                </ul>
-              </div>
-            </Reveal>
-          </div>
+          <Reveal delay={160}>
+            <a href={BOOKING_URL} target="_blank" rel="noopener" className="inline-flex items-center gap-2 py-2 text-[19px] font-medium text-navy underline decoration-navy/40 decoration-1 underline-offset-[7px] hover:decoration-gold-deep">
+              Ask about the pilot <span className="text-gold-deep" aria-hidden>&rarr;</span>
+            </a>
+          </Reveal>
         </Container>
       </section>
 
       {/* ── What changed: asymmetric split, the figure bleeds to the viewport edge ─────────── */}
-      <section id="problem" className="pt-32 sm:pt-32 lg:pt-36">
+      <section id="problem" className="border-t border-navy/10 pt-20 lg:pt-28">
         <Container>
           <div className="grid gap-14 lg:grid-cols-12 lg:gap-8">
             <Reveal className="lg:col-span-6 lg:pr-8">
@@ -347,115 +328,58 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* ── Service ladder: a plan drawn on a sheet, stages stepped down a rail ───────────── */}
-      <section id="how-we-help" className="scroll-mt-24 pb-8 pt-24 lg:pt-32">
+      {/* ── How we help: the six offers as a numbered collection (a catalogue on a computer, a slow slideshow on a phone) ── */}
+      <section id="how-we-help" className="scroll-mt-24 mt-24 bg-cream-2 py-20 lg:mt-32 lg:py-28">
         <Container>
-          <Reveal>
-            <div className="bleed-left relative border border-navy/15 bg-white shadow-sheet">
-              <div className="blueprint-grid grid-fade pointer-events-none absolute inset-0" aria-hidden />
-              <CornerMarks className="text-navy/50" inset={10} />
-
-              <div className="relative px-6 py-14 sm:px-12 lg:px-20 lg:py-20">
-                {/* Title block, as on a drawing. */}
-                <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-                  <SectionHeading
-                    index="03"
-                    eyebrow="How we help"
-                    title="Three ways to raise more first. Three add-ons when you're ready."
-                    lede="Start where the money already is: the supporters who gave before. Add AI visibility, an AI policy or an audit when they'd help."
-                    className="max-w-3xl"
-                  />
-                  <dl className="hidden shrink-0 grid-cols-3 gap-px border border-navy/20 bg-navy/20 text-[11px] font-bold uppercase tracking-[0.16em] sm:grid lg:grid-cols-1">
-                    {[
-                      ["Sheet", "03 of 07"],
-                      ["Scale", "1 : 1"],
-                      ["Drawn for", "Nonprofits"],
-                    ].map(([k, v]) => (
-                      <div key={k} className="bg-white px-3 py-2">
-                        <dt className="text-slate">{k}</dt>
-                        <dd className="mt-0.5 text-navy">{v}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-
-                <ol className="mt-14 lg:mt-20">
-                  {ladder.map((item, i) => {
-                    const first = i === 0;
-                    const last = i === ladder.length - 1;
-                    const muted = item.tone === "muted";
-                    return (
-                      <li key={item.step} className={`relative grid gap-5 py-10 lg:grid-cols-[56px_1fr] lg:gap-8 lg:py-12 ${indent[i]}`}>
-                        <div className="relative hidden lg:block" aria-hidden>
-                          {i > 0 && <span className="absolute -left-16 top-0 h-px w-16 bg-navy/25" />}
-                          {i > 0 && <span className="absolute left-[22px] top-0 h-3 w-px bg-navy/25" />}
-                          <Pivot tone={item.tone} dashed={muted} className={i > 0 ? "mt-3" : ""}>
-                            {item.step}
-                          </Pivot>
-                          {!last && <span className={`absolute left-[22px] w-px bg-navy/25 ${i > 0 ? "top-[56px]" : "top-11"} -bottom-24`} />}
-                        </div>
-                        <span
-                          className="outline-numeral pointer-events-none absolute right-0 top-6 hidden select-none font-display text-[150px] font-semibold leading-none xl:block"
-                          aria-hidden
-                        >
-                          {item.step}
-                        </span>
-                        <div className="relative max-w-2xl">
-                          <p className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em] text-gold-text">
-                            <span className="lg:hidden">
-                              <Pivot size={28} tone={item.tone} dashed={muted} className="text-[11px]">
-                                {item.step}
-                              </Pivot>
-                            </span>
-                            <span className="whitespace-nowrap">Stage {item.step}</span>
-                            <span className="h-px w-5 bg-navy/25" aria-hidden />
-                            <span
-                              className={
-                                muted
-                                  ? "text-slate"
-                                  : item.tone === "teal"
-                                    ? "text-teal"
-                                    : item.tone === "coral"
-                                      ? "text-coral-text"
-                                      : ""
-                              }
-                            >
-                              {item.kicker}
-                            </span>
-                          </p>
-                          <h3 className="mt-4 text-[30px] font-semibold leading-tight sm:text-[36px]">{item.name}</h3>
-                          <p className="mt-1.5 text-sm font-semibold tabular-nums text-slate">{item.price}</p>
-                          <p className="mt-5 text-[16px] leading-8 text-ink">{item.body}</p>
-                          <div className="mt-6">
-                            {first ? (
-                              <ButtonLink href={item.cta.href}>{item.cta.label}</ButtonLink>
-                            ) : (
-                              <ButtonLink href={item.cta.href} variant="ghost" external={/^(https?:|mailto:)/.test(item.cta.href)}>
-                                {item.cta.label}
-                              </ButtonLink>
-                            )}
-                          </div>
-                        </div>
-                        {!last && <span className="absolute inset-x-0 bottom-0 h-px bg-navy/10 lg:hidden" aria-hidden />}
-                      </li>
-                    );
-                  })}
-                </ol>
-
-                <p className="mt-6 max-w-2xl text-sm text-slate">
-                  Details, what you get, and who each one is for:{" "}
-                  <Link href="/services" className="font-semibold text-navy underline decoration-gold underline-offset-4">
-                    How we help
-                  </Link>
-                  . The one set price is on the{" "}
-                  <Link href="/pricing" className="font-semibold text-navy underline decoration-gold underline-offset-4">
-                    pricing page
-                  </Link>
-                  . AI assistants for staff are on the roadmap too.
-                </p>
-              </div>
-            </div>
+          <Reveal className="max-w-3xl">
+            <p className="text-[13px] font-medium uppercase tracking-[0.14em] text-slate">How we help &middot; the collection</p>
+            <h2 className="mt-4 text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[1.05]">Three ways to raise more first. Three add-ons when you&rsquo;re ready.</h2>
+            <p className="mt-4 text-[17px] leading-7 text-slate">Six pieces, numbered in the order we&rsquo;d suggest. Most organizations start with No. 01.</p>
+            <p className="mt-2 text-[15px] text-slate md:hidden">Swipe to see all six.</p>
           </Reveal>
+          <ol className="-mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 md:mx-0 md:block md:overflow-visible md:px-0 md:pb-0" aria-label="The six Kind Logic Group offers">
+            {collection.map((item) => (
+              <li
+                key={item.no}
+                className="w-[86%] shrink-0 snap-center border border-[#a89f8a] bg-cream p-6 md:grid md:w-auto md:grid-cols-[140px_minmax(0,1fr)_minmax(0,1.25fr)] md:gap-12 md:border-x-0 md:border-b-0 md:bg-transparent md:px-0 md:py-14"
+              >
+                <p className="font-display text-[56px] leading-[0.9] text-slate md:text-[72px]">
+                  <span className="mb-2 block font-sans text-[15px] tracking-[0.08em]">No.</span>
+                  {item.no}
+                </p>
+                <div className="mt-4 md:mt-0">
+                  <h3 className="text-[34px] leading-[1.05] md:text-[40px]">{item.name}</h3>
+                  <p className="mt-3 font-display text-[21px] italic leading-snug text-slate">{item.origin}</p>
+                  <p className="mt-4 text-[15px] text-slate">{item.status}</p>
+                </div>
+                <div className="mt-4 md:mt-0">
+                  <ul>
+                    {item.facts.map((f) => (
+                      <li key={f} className="border-b border-vellum py-3 text-[16px] leading-7 text-ink">{f}</li>
+                    ))}
+                  </ul>
+                  <a
+                    href={item.href}
+                    {...(/^(https?:|mailto:)/.test(item.href) ? { target: "_blank", rel: "noopener" } : {})}
+                    className="mt-4 inline-flex py-2 font-medium text-navy underline decoration-navy/40 underline-offset-[6px] hover:decoration-gold-deep"
+                  >
+                    {item.cta}
+                  </a>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-10 max-w-2xl text-sm text-slate">
+            Details, what you get, and who each one is for:{" "}
+            <Link href="/services" className="font-semibold text-navy underline decoration-navy/40 underline-offset-4">
+              How we help
+            </Link>
+            . Prices are on the{" "}
+            <Link href="/pricing" className="font-semibold text-navy underline decoration-navy/40 underline-offset-4">
+              pricing page
+            </Link>
+            . AI assistants for staff are on the roadmap too.
+          </p>
         </Container>
       </section>
 

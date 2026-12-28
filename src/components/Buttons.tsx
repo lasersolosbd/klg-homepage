@@ -8,9 +8,9 @@ const base =
   "group inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-[3px] px-5 text-[14px] font-bold tracking-[0.02em] transition-all duration-200 active:translate-y-px";
 const sizes = { md: "h-11", lg: "h-13 px-6 text-[15px]" } as const;
 const variants: Record<Variant, string> = {
-  primary: "bg-gold text-navy hover:bg-gold-deep",
+  primary: "bg-navy text-cream hover:bg-navy-2",
   secondary: "border border-navy/30 bg-transparent text-navy hover:border-navy hover:bg-navy hover:text-white",
-  ghost: "px-1 text-navy underline decoration-gold/70 decoration-1 underline-offset-[6px] hover:decoration-gold-deep hover:decoration-2",
+  ghost: "px-1 text-navy underline decoration-navy/40 decoration-1 underline-offset-[6px] hover:decoration-gold-deep hover:decoration-2",
   inverse: "bg-white text-navy hover:bg-gold-tint",
   "outline-light": "border border-white/40 text-white hover:border-white hover:bg-white hover:text-navy",
 };

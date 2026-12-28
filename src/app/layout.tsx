@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Serif, Public_Sans } from "next/font/google";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MobileStickyCta } from "@/components/MobileStickyCta";
@@ -9,15 +9,15 @@ import { organizationSchema, websiteSchema } from "@/lib/schema";
 import { AUDIENCE, BRAND_NAME, LAST_UPDATED, SITE_URL } from "@/lib/config";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const playfair = Instrument_Serif({
   variable: "--font-playfair",
   subsets: ["latin"],
   style: ["normal", "italic"],
-  weight: ["500", "600", "700"],
+  weight: "400",
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const jakarta = Public_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],

@@ -8,26 +8,26 @@
   small text on cream; use them for labels and small copy, use the brand values for fills.
 */
 :root {
-  --navy: #0f2038;
-  --navy-2: #182c4a;
-  --ink: #222b38;
-  --slate: #5a6677;
-  --gold: #d49a3d;
-  --gold-deep: #b88028;
-  --gold-text: #7a5000;
-  --gold-tint: #f7e7ce;
-  --cream: #faf8f5;
-  --cream-2: #f4efeb;
-  --vellum: #e6dfd5;
+  --navy: #1d3a30;
+  --navy-2: #27493c;
+  --ink: #1f2e27;
+  --slate: #4b5a52;
+  --gold: #d7c9b0;
+  --gold-deep: #a63a24;
+  --gold-text: #a63a24;
+  --gold-tint: #efe3dc;
+  --cream: #f4f0e8;
+  --cream-2: #e3e1d6;
+  --vellum: #cfc8b8;
   --card: #ffffff;
-  --teal: #1a828a;
-  --teal-tint: #e6f4f5;
-  --teal-line: #bee3e5;
-  --coral: #e65a4b;
-  --coral-text: #b4382b;
-  --coral-tint: #fdf1f0;
-  --coral-line: #f9d3cf;
-  --burst: #f5be47;
+  --teal: #3b6658;
+  --teal-tint: #e4ece7;
+  --teal-line: #c3d4cb;
+  --coral: #a63a24;
+  --coral-text: #8f2f1c;
+  --coral-tint: #f6e8e3;
+  --coral-line: #e9c9be;
+  --burst: #d7c9b0;
 }
 
 @theme inline {
@@ -55,9 +55,9 @@
   --font-display: var(--font-playfair), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-card: 0 2px 8px -2px rgba(15, 32, 56, 0.04), 0 1px 3px -1px rgba(15, 32, 56, 0.02);
-  --shadow-lift: 0 10px 24px -4px rgba(15, 32, 56, 0.08), 0 4px 8px -2px rgba(15, 32, 56, 0.03);
-  --shadow-sheet: 0 20px 38px -6px rgba(15, 32, 56, 0.12), 0 8px 16px -4px rgba(15, 32, 56, 0.04);
+  --shadow-card: 0 2px 8px -2px rgba(29, 58, 48, 0.04), 0 1px 3px -1px rgba(29, 58, 48, 0.02);
+  --shadow-lift: 0 10px 24px -4px rgba(29, 58, 48, 0.08), 0 4px 8px -2px rgba(29, 58, 48, 0.03);
+  --shadow-sheet: 0 20px 38px -6px rgba(29, 58, 48, 0.12), 0 8px 16px -4px rgba(29, 58, 48, 0.04);
 }
 
 /* Base styles live in @layer base so Tailwind utilities can override them. */
@@ -86,9 +86,13 @@
     /* Playfair's default figures are old-style (3, 7, 9 descend). Lining figures keep large
        numerals on the baseline so dimension lines can sit under them. */
     font-variant-numeric: lining-nums;
+    font-weight: 400 !important;
+    font-synthesis: none;
   }
 
   .font-display {
+    font-weight: 400 !important;
+    font-synthesis: none;
     font-variant-numeric: lining-nums;
   }
 
@@ -114,10 +118,10 @@
    seen; it is the "sheet" the plan is drawn on. Dark variant for cream, light for navy. */
 .blueprint-grid {
   background-image:
-    linear-gradient(to right, rgba(15, 32, 56, 0.13) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 32, 56, 0.13) 1px, transparent 1px),
-    linear-gradient(to right, rgba(15, 32, 56, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 32, 56, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(29, 58, 48, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 58, 48, 0.13) 1px, transparent 1px),
+    linear-gradient(to right, rgba(29, 58, 48, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(29, 58, 48, 0.055) 1px, transparent 1px);
   background-size:
     120px 120px,
     120px 120px,
@@ -165,7 +169,7 @@
 /* Hairline text stroke for the giant "ghost" numerals behind plan stages. */
 .outline-numeral {
   color: transparent;
-  -webkit-text-stroke: 1px rgba(15, 32, 56, 0.22);
+  -webkit-text-stroke: 1px rgba(29, 58, 48, 0.22);
 }
 
 .outline-numeral-light {
@@ -283,3 +287,6 @@ body {
     margin-left: calc(-1 * max(2rem, (100vw - 1240px) / 2 + 2rem));
   }
 }
+
+/* Linen redesign: lining figures off for the serif, accent arrow, collection hairlines. */
+.lot-rule { border-top: 1px solid #a89f8a; }
