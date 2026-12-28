@@ -125,7 +125,8 @@ export function ContactForm({ className = "" }: { className?: string }) {
           />
           <span>
             I consent to receive non-marketing text messages from Kind Logic Group about my
-            request, such as scheduling a call. Message frequency may vary, message &amp; data
+            request and account, such as scheduling and reminders for a call, report status
+            updates, and replies to my questions. Message frequency may vary, message &amp; data
             rates may apply. Text HELP for assistance, reply STOP to opt out.{" "}
             Consent is not a condition of purchase. See our{" "}
             <a href="/terms" target="_blank" rel="noopener" className="font-semibold text-navy underline decoration-gold underline-offset-4">
