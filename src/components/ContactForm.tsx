@@ -124,19 +124,19 @@ export function ContactForm({ className = "" }: { className?: string }) {
             className="mt-0.5 h-4.5 w-4.5 shrink-0 accent-navy"
           />
           <span>
-            I consent to receive non-marketing text messages from Kind Logic Group about my
-            request and account, such as scheduling and reminders for a call, report status
-            updates, and replies to my questions. Message frequency may vary, message &amp; data
-            rates may apply. Text HELP for assistance, reply STOP to opt out.{" "}
-            Consent is not a condition of purchase. See our{" "}
+            By checking this box, you authorize Kind Logic Group LLC to text/call the number above
+            for informational/transactional messages, such as scheduling and reminders for a call,
+            report status updates, and replies to your questions, possibly using automated means.
+            Msg/data rates apply, msg frequency varies. Consent is not a condition of purchase.{" "}
+            See{" "}
             <a href="/terms" target="_blank" rel="noopener" className="font-semibold text-navy underline decoration-gold underline-offset-4">
-              Terms
+              terms
             </a>{" "}
             and{" "}
             <a href="/privacy" target="_blank" rel="noopener" className="font-semibold text-navy underline decoration-gold underline-offset-4">
-              Privacy Policy
+              privacy policy
             </a>
-            .
+            . Text HELP for help and STOP to unsubscribe.
           </span>
         </label>
         <label className="flex cursor-pointer items-start gap-3 text-[13px] leading-relaxed text-slate">
@@ -147,24 +147,25 @@ export function ContactForm({ className = "" }: { className?: string }) {
             className="mt-0.5 h-4.5 w-4.5 shrink-0 accent-navy"
           />
           <span>
-            I consent to receive marketing text messages, about special offers, discounts, and
-            service updates, from Kind Logic Group at the phone number provided. Message frequency
-            may vary. Message &amp; data rates may apply. Text HELP for assistance, reply STOP to
-            opt out.{" "}
-            Consent is not a condition of purchase. See our{" "}
+            By checking this box, you authorize Kind Logic Group LLC to text/call the number above
+            for promotional messages, such as occasional offers and news about our services for
+            nonprofits, possibly using automated means. Msg/data rates apply, msg frequency varies.
+            Consent is not a condition of purchase.{" "}
+            See{" "}
             <a href="/terms" target="_blank" rel="noopener" className="font-semibold text-navy underline decoration-gold underline-offset-4">
-              Terms
+              terms
             </a>{" "}
             and{" "}
             <a href="/privacy" target="_blank" rel="noopener" className="font-semibold text-navy underline decoration-gold underline-offset-4">
-              Privacy Policy
+              privacy policy
             </a>
-            .
+            . Text HELP for help and STOP to unsubscribe.
           </span>
         </label>
         <p className="text-[12px] leading-relaxed text-slate">
-          Consent is not a condition of purchase or of working with us. No mobile information is
-          shared with third parties for marketing or promotional purposes.
+          Consent is not a condition of purchase or of working with us. No mobile information will
+          be shared, sold or conveyed to third parties or affiliates for marketing or promotional
+          purposes.
         </p>
       </fieldset>
 

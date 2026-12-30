@@ -1,12 +1,12 @@
 // Shared legal text for every Kind Logic Group site (report site and homepage).
 // Keep this file identical in both repos so the Terms and Privacy Policy never drift apart.
-// Last reviewed: December 26, 2026.
+// Last reviewed: December 30, 2026.
 
 export const LEGAL_COMPANY = "Kind Logic Group LLC";
 export const LEGAL_BRAND = "Kind Logic Group";
 export const LEGAL_EMAIL = "info@kindlogicgroup.com";
 export const LEGAL_ADDRESS = "1500 N. Grant Street, #6019, Denver, CO 80203";
-export const LEGAL_UPDATED_LABEL = "December 26, 2026";
+export const LEGAL_UPDATED_LABEL = "December 30, 2026";
 
 const email = <a href={`mailto:${LEGAL_EMAIL}`}>{LEGAL_EMAIL}</a>;
 
@@ -153,12 +153,12 @@ export function TermsContent() {
       <h2>Text message (SMS) program terms</h2>
       <ul>
         <li>
-          <strong>Program:</strong> {LEGAL_BRAND} sends text messages only to people who check a
-          consent box on one of our forms. Service messages cover your report, account, payments
+          <strong>Program:</strong> {LEGAL_COMPANY} ({LEGAL_BRAND}) sends text messages only to people
+          who check a consent box on one of our forms. Informational (customer care) messages cover your report, account, payments
           and requests you made, such as a report-ready notice, a link to view your report,
           scheduling and reminders for a call with us, and replies after you call or write to us.
-          Marketing messages, which have their own separate box, are occasional offers and updates
-          about our services for nonprofits.
+          Promotional (marketing) messages, which have their own separate box, are occasional offers
+          and news about our services for nonprofits.
         </li>
         <li>
           <strong>Consent is optional</strong> and is not a condition of getting a report, buying
@@ -187,8 +187,8 @@ export function TermsContent() {
           <strong>Carriers</strong> are not liable for delayed or undelivered messages.
         </li>
         <li>
-          <strong>Privacy:</strong> no mobile information will be shared with third parties or
-          affiliates for marketing or promotional purposes. See our{" "}
+          <strong>Privacy:</strong> no mobile information will be shared, sold or conveyed to third
+          parties or affiliates for marketing or promotional purposes. See our{" "}
           <a href="/privacy">Privacy Policy</a>.
         </li>
       </ul>
@@ -291,15 +291,19 @@ export function PrivacyContent() {
         purchase. Message frequency varies. Message and data rates may apply. Reply STOP at any
         time to opt out, or HELP for help.
       </p>
-      <p>If you agree to service texts, we may send you:</p>
+      <p>
+        By opting in to receive text messages from {LEGAL_COMPANY}, you agree to receive customer
+        care messages, promotional messages, or both, depending on the boxes you check.
+      </p>
+      <p>If you agree to informational (customer care) texts, we may send you:</p>
       <ul>
         <li>Scheduling and reminders for a call with us</li>
         <li>Updates on your report, account and payments, such as a report-ready notice</li>
         <li>Replies to your questions, including after you call or write to us</li>
       </ul>
       <p>
-        If you also check the separate marketing box, we may send occasional offers and updates
-        about our services for nonprofits.
+        If you also check the separate promotional (marketing) box, we may send occasional offers
+        and news about our services for nonprofits.
       </p>
       <p>
         No mobile information will be shared, sold or conveyed to third parties or affiliates for
