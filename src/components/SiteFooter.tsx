@@ -11,6 +11,7 @@ import {
   NAV_LINKS,
   SERVICE_AREA_LONG,
 } from "@/lib/config";
+import CurrentYear from "@/components/CurrentYear";
 
 export function SiteFooter() {
   return (
@@ -78,7 +79,7 @@ export function SiteFooter() {
       <div className="relative border-t border-white/10">
         <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-3 px-5 py-5 text-xs text-white/60 sm:px-8">
           <p className="tabular-nums">
-            &copy; {new Date().getFullYear()} Kind Logic Group LLC · 1500 N. Grant Street, #6019, Denver, CO 80203
+            &copy; <CurrentYear initial={new Date().getFullYear()} /> Kind Logic Group LLC · 1500 N. Grant Street, #6019, Denver, CO 80203
           </p>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="hover:text-white hover:underline">
